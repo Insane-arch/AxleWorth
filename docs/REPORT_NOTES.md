@@ -64,3 +64,11 @@ See [the hosted comparison](FINAL_VERIFICATION.md) for the three models, runtime
 [Public GitHub repository](https://github.com/Insane-arch/AxleWorth) · [Open the executed notebook in Colab](https://colab.research.google.com/github/Insane-arch/AxleWorth/blob/main/AxleWorth.ipynb) · [Public screenshots](screenshots/deployment/)
 
 Cite the public notebook for the hosted CPU experiment and the [verification record](FINAL_VERIFICATION.md) for the clean checkout test. [Open AxleWorth](https://axleworth.streamlit.app/) for the separately verified Streamlit Community Cloud demo on Python 3.13.18. The public two-turn estimate agreed with manual entry at PKR 5,144,341. Keep the 34-case benchmark separate from this smoke test. The app limits extraction per session and process. Neither prevents all abuse. Use the [deployment guide](DEPLOYMENT_GUIDE.md) for exact limits and Cloud status.
+
+## AxleWorth Intelligence · V2
+
+The reviewed forest remains fixed. prepare_v2.py fits disposable forest copies only on the original three training folds. For 57,547 out-of-fold rows it computes absolute error divided by prediction and takes the higher empirical 90th percentile (0.222325). The interval multiplies the deployed prediction by one plus or minus this fraction with a zero floor. No held-out labels enter calibration. On the original 14,339 held-out rows coverage was 89.87%, mean width PKR 1,673,991 and median width PKR 1,214,972. This separate diagnostic reuses a previously examined test set. It is an empirical cross-validation band, without a formal split-conformal guarantee. Group sizes, distribution shifts and rare vehicles limit interpretation.
+
+The deal screen measures (seller minus estimate) divided by estimate. Near means within 5%, a presentation convention. Check the interval and comparable ad prices alongside the difference. Maintenance, damage, trim, accident history and market changes are unobserved. What-if differences are associations.
+
+The compressed derived market table retains eight features, recorded body label and historical asking price from 71,886 cleaned rows. No listing links or identifiers were added. Credit Talha Barkaat Ahmad and the [Kaggle source](https://www.kaggle.com/datasets/talhabarkaatahmad/pakistan-used-car-prices-2023), filtered and adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

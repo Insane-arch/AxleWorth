@@ -33,3 +33,9 @@ Read `results/live/evaluation.json` after a live run. Per-field and exact rates 
 ## Verified run and fair comparisons
 
 See [live evaluation](LLM_EVALUATION.md) for the scored results. The matched baseline uses only rows with a valid assisted estimate. MAE_delta subtracts that baseline from assisted MAE. The absolute difference between two predictions is a separate quantity. Missing-slot hallucinations are counted on valid partial responses with a separate count of checked slots. A permanent HTTP failure stops further submissions and preserves not_attempted rows. The per-case file stays local. The aggregate summary can be included in the application repository.
+
+## AxleWorth Intelligence · V2
+
+The [Groq tool matrix](https://console.groq.com/docs/tool-use/overview) lists local function support for openai/gpt-oss-20b. One call per turn avoids parallel execution. A maximum of two HTTP attempts is allowed for concierge routing with 4 s connect and 18 s read timeouts. The server discards free text. General answers are limited to curated topics. Ambiguous or unsupported phrasing may require a reworded question. Verify the displayed filters. Use Clear conversation before changing search scope.
+
+*Groq kaam chunta hai. Python asal data se hisaab karta hai. Purane ishtihar aaj ki sale nahin hain.* See tests/assistant_cases.json and the two saved reports. Running evaluate_intelligence.py consumes quota and replaces the local evaluation file. Archive old runs first.

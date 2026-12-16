@@ -40,3 +40,9 @@ A new session resets the session counter. Process restarts and multiple replicas
 ## Publication checkpoint
 
 See [the verification record](FINAL_VERIFICATION.md#publication-verification--16-december-2026) and [public captures](screenshots/deployment/). The public source was tested from a fresh local clone. [Open AxleWorth](https://axleworth.streamlit.app/) on Streamlit Community Cloud. The live deployment uses Insane-arch/AxleWorth, main, app.py, Python 3.13.18 and two private Cloud Secrets. The signed-out two-turn example and manual valuation agreed. Community Cloud can put idle apps to sleep. Streamlit's [deployment policy](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) covers released Python versions receiving [security updates](https://devguide.python.org/versions/), including Python 3.13. The deployment selector offered 3.11, 3.12, 3.13 and 3.14. The build log confirmed Python 3.13.18.
+
+## AxleWorth Intelligence · V2
+
+Serve the same app.py with Python 3.13 and the existing pins. Include intelligence.py, showroom.py and results/intelligence. No source CSV is needed for serving. To rebuild only the market derivative and interval experiment run prepare_v2.py with the licensed original. The original deployment model stays read-only. Run tests/browser_v2.py with the app URL using Edge and Playwright in the development environment.
+
+The concierge shares the session and process budgets with extraction, including local turns. Reset does not replenish them. Multiple workers, browser sessions and restarts limit enforcement. Use a separate provider project with hard quotas or authenticated access before sustained traffic. No server-side conversation database is created. For rollback, restore the tracked tree from v1.0-verified in a new reviewed commit on main. Preserve local secrets.

@@ -52,3 +52,13 @@ On 16 December 2026 Community Cloud built Insane-arch/AxleWorth from main with a
 The public English description filled Toyota, Corolla and 2018. The Roman Urdu follow-up filled 1,600 cc, automatic, petrol, 85,000 km and Lahore. The app withheld calculation at 3/8 and again at 8/8 until confirmation. The displayed PKR 5,144,341 agrees with the reference PKR 5,144,340.97 rounded to whole rupees. SHAP displayed the baseline and eight signed effects. These interactive checks are separate from the frozen 34-case evaluation.
 
 Valuation, Analytics, Market and System rendered at 390, 768, 1366 and 1920 CSS pixels without horizontal document overflow. Manual entry at the three other widths agreed with the live 1366 px flow. Browser tests compared rendered pixels after orbit, zoom and reset, and verified the static fallback with WebGL disabled. Physical touch and hardware GPU performance remain untested. Quota counters reset on new sessions or process restarts and cannot guarantee abuse prevention.
+
+## AxleWorth Intelligence · V2
+
+The local supplementary notebook reads saved evidence. No new hosted execution is claimed. The original hosted run and 34-case extraction study remain separate.
+
+The 42 frozen cases include scripted profiles and one two-turn exchange. The first native-first run made 39 HTTP attempts and executed 13 cases. There were 26 final 429s. The revised hybrid run executed 40/42 with 40 correct routes and 40 exact argument sets (case-insensitive values). There were 28 local decisions and 14 provider cases, 17 HTTP attempts including three retries. Mean turn time was 0.966 s and median 0.173 s excluding deliberate spacing. Six of six incomplete cases requested clarification. Nineteen of nineteen numerical cases passed the forest, source row or aggregation checks. No unsupported numerical claim was detected in those checks. This is not a full semantic audit. The initial missing-information counter omitted failed calls. Inspect the per-case records for denominators.
+
+Case 9 failed validation after HTTP 200. Case 32 hit a 429. Later deterministic handling for explicit city scenarios and complete records was tested separately. The saved scores were not rewritten. See results/intelligence for both runs.
+
+Windows Streamlit AppTest timings include import through first render in a fresh process and one warm rerun. Baseline 6.95 s and 0.098 s, V2 5.41 s and 0.103 s. These single observations cannot establish a speedup. Medians over 30 warm local runs were 46.9 ms for one forest prediction without SHAP and 13.2 ms for a filtered historical search. Browser network and cloud cold starts vary.

@@ -117,3 +117,13 @@ AxleWorth estimates historical Pakistani used-car asking prices. A person can de
 **Can a reviewer inspect the study without paying for API calls?** Open the saved notebook outputs or run the app manually. The fitted model and local Three.js bundle are included. Live extraction needs a private key.
 
 **Why cap requests twice?** Session limits discourage repeated submissions by one visitor. Shared limits protect the running process across visitors. New sessions and process restarts can reset these counters. Provider controls remain necessary. [Open AxleWorth](https://axleworth.streamlit.app/) on Streamlit Community Cloud (Python 3.13.18). The [public test](FINAL_VERIFICATION.md#streamlit-community-cloud) checked all four pages and the two-message valuation. Show the saved screenshots if the app is asleep or the API is limited.
+
+## AxleWorth Intelligence · V2
+
+**Who decides the price?** The verified Random Forest. *Groq sawal samajhta hai, forest qeemat ka andaza lagata hai.*
+
+**Why can two cars have different estimates?** Their confirmed specifications differ. SHAP decomposes the prediction. A simulated difference cannot prove causation.
+
+**Is the interval guaranteed?** No. *Purane test data par taqreeban nabbe feesad qeematain is had mein theen.* Rare combinations can have different error rates.
+
+**What failed?** A city change and a complete Roman Urdu prompt failed in the hybrid run. The saved benchmark includes both failures. The source listings describe historical asking prices only.

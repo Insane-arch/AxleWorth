@@ -108,3 +108,11 @@ Compared with the preserved Windows notebook, the hosted run adds one diagnostic
 compare_colab.py uses pathlib and zipfile to read the downloaded study without extracting executable files. membership hashes ordered listing IDs. compare recreates the Windows split without fitting, predicts with the reviewed local model and compares the saved remote predictions. It checks the selected estimator against fold averages and examines score differences using relative tolerance 1e-6. SHAP sums must match their predictions within PKR 0.01. It writes comparison.json and flags any failed check. Inspect the actual kernel evidence separately.
 
 *Editor laptop par hai, lekin Python Google ke server par chalti hai. Isi liye CSV alag upload hoti hai aur ZIP wapas download karni hoti hai.*
+
+## AxleWorth Intelligence · V2
+
+The sidebar selects Valuation, AI Concierge, Compare & Simulate, Analytics, Market or System. The original eight fields and prediction pipeline are unchanged. intelligence.py contains named tool schemas. Local parsing recognizes explicit filters. Otherwise Groq proposes one native function call. checked rejects extra fields and requires source substrings or an allowed topic. execute dispatches only known operations. The model cannot access files, arbitrary URLs, Python or SQL. Python renders numbers and curated automotive notes directly. The UI shows progress while waiting for the whole call, with no streaming of unvalidated arguments.
+
+showroom.py holds eight turns in session memory. It separates conversation, pending corrections and the editable form. Transfer copies validated fields and clears the previous estimate. Copy a profile twice in Compare, change mileage and inspect the difference. SHAP on Compare is calculated on request. The nearest five records must match make and model. Distance adds absolute year gap divided by two, engine gap divided by 300 and mileage gap divided by 30,000, plus one per transmission, fuel or city mismatch. Zero is exact. Search filters on archived records are separate from this relaxed ranking. Body type uses only source labels. The procedure is heuristic.
+
+*Pehle sawal se zaroori fields nikalti hain. Phir Python unhein check karta hai. Adhuri maloomat par qeemat nahin di jati. Nayi gaari ke liye chat saaf karein.*

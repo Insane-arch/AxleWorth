@@ -9,6 +9,18 @@
 
 ![Midnight Showroom valuation page with the graphite sedan and vehicle form](docs/screenshots/16-streamlit-dashboard.png)
 
+## AxleWorth Intelligence
+
+**Your personal automotive concierge.** Open AI Concierge in the sidebar. Ask “Mere paas 50 lakh ka budget hai. Automatic sedan chahiye.” or “Corolla aur Civic compare karo.” Complete a profile in English or Roman Urdu, ask about a seller quote, or transfer a validated record to Valuation for review. Start a fresh conversation for unrelated searches.
+
+![Historical budget results](docs/screenshots/v2/budget.png)
+
+Compare & Simulate accepts two or three profiles. Copy one and change a field to see the actual model difference. Check the seller's asking price, nearest historical advertisements and Tree SHAP. The showroom includes three illustrative bodies and four finishes. These controls do not affect prediction.
+
+[Supplementary notebook](AxleWorth-Intelligence.ipynb) · [V2 evidence](docs/screenshots/v2/) · [42-case report](results/intelligence/evaluation.json)
+
+The hybrid evaluation routed 40/42 correctly, including 28 local decisions and 14 requests sent to Groq across 17 attempts. One validation rejection and one rate limit remained in the measured run. The separate empirical 90% interval covered 89.87% of held-out rows. Neither benchmark guarantees results on new inputs.
+
 ## Try the Midnight Showroom
 
 The public app runs on Streamlit Community Cloud with Python 3.13.18. See [the partial profile](docs/screenshots/deployment/08-incomplete.png), [reviewed fields](docs/screenshots/deployment/09-complete.png) and [SHAP explanation](docs/screenshots/deployment/11-shap.png). If extraction reaches its quota, enter the same fields manually.
