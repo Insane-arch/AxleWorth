@@ -137,16 +137,17 @@ def test_assets_and_secrets():
     assert set(["kaggle.json",".env",".env.*",".streamlit/secrets.toml"])<=set(ignores)
 
 
-def test_missing_viewer():
-    import streamlit as st
-    st.cache_data.clear()
+def test_missing_viewer_after_warm_render():
+    at=start()
+    assert not any("preview unavailable" in c.value for c in at.caption)
     original=t.Path.read_text
     def unavailable(path,*args,**kwargs):
         if path.name=="showroom.html":
             raise FileNotFoundError
         return original(path,*args,**kwargs)
     with patch.object(t.Path,"read_text",unavailable):
-        at=start()
+        at.run()
+        assert not at.exception
         assert any("preview unavailable" in c.value for c in at.caption)
         assert len(at.text_input)==8
 

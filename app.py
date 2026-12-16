@@ -147,8 +147,8 @@ def resources():
         raise ValueError("Restore the model and its pinned dependencies.") from None
 
 
-@st.cache_data
 def showroom():
+    # Cloud can replace these assets while the Streamlit process stays warm.
     folder = Path("assets/3d")
     html = (folder/"showroom.html").read_text(encoding="utf8")
     library = (folder/"three.min.js").read_text(encoding="utf8")
