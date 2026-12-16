@@ -1,0 +1,11 @@
+{
+  "method": "Grouped OOF absolute relative residual",
+  "nominal": 0.9,
+  "q": 0.2223250461940134,
+  "calibration": 57547,
+  "test": 14339,
+  "coverage": 0.8987377083478625,
+  "mean_width": 1673991.4103293575,
+  "median_width": 1214971.721462614,
+  "model": "c47c0b2ae19753e6cd0d043cf0fc38fade7b7b9456a7576d5964184f35ce7984"
+}
