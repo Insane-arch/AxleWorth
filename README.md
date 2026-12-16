@@ -3,7 +3,7 @@
 **What did similar cars list for in Pakistan?** AxleWorth estimates a historical asking price in PKR from eight vehicle specifications. Describe a car in English or Roman Urdu, or fill in the form manually. Review the record before the Random Forest estimates a price.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Insane-arch/AxleWorth/blob/main/AxleWorth.ipynb)
-[Executed notebook](AxleWorth.ipynb) · [Study results](docs/FINAL_VERIFICATION.md) · [Setup guide](docs/DEPLOYMENT_GUIDE.md)
+[Executed notebook](AxleWorth.ipynb) · [Study results](docs/FINAL_VERIFICATION.md) · [Setup guide](docs/DEPLOYMENT_GUIDE.md) · [Publication evidence](docs/screenshots/deployment/)
 
 ![Midnight Showroom valuation page with the graphite sedan and vehicle form](docs/screenshots/16-streamlit-dashboard.png)
 

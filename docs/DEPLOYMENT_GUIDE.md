@@ -36,3 +36,7 @@ Select Python 3.13 in [Advanced settings](https://docs.streamlit.io/deploy/strea
 Descriptions are limited to 800 characters. A session may start 10 extractions across all vehicle resets. Consecutive duplicate submissions are suppressed after normalization. A shared process allows 8 starts per rolling minute and 60 per rolling hour. Failed calls consume budget. Each start permits up to three HTTP attempts with a four-second connection timeout and 15-second read timeout. Manual entry remains available.
 
 A new session resets the session counter. Process restarts and multiple replicas limit the shared cap’s effectiveness. Use a dedicated Groq project and key with provider-side limits for sustained public traffic. Disable the credential if usage is unexpected. Before each push scan the Git history, staged files, notebook outputs and screenshots. Keep private configuration, raw data, per-case files and ZIP archives outside Git.
+
+## Publication checkpoint
+
+See [the verification record](FINAL_VERIFICATION.md#publication-verification--16-december-2026) and [public captures](screenshots/deployment/). The public source was tested from a fresh local clone. Cloud sign-in is pending. Streamlit's [deployment policy](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) covers released Python versions receiving [security updates](https://devguide.python.org/versions/), including Python 3.13. Verify the actual selected version in the Cloud build log.

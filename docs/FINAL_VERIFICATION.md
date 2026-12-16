@@ -33,4 +33,14 @@ The remote ZIP at results/colab/AxleWorth-Colab-Results.zip contains 29 files. I
 
 ## Release status
 
-The Windows preflight passed 58 tests. The expanded suite checked both notebooks and passed all 59 tests in 16.44 seconds. The credential scan covered the Git index, notebook metadata and outputs, project logs and archive members with no matches. Before distribution, repeat the credential and archive scans. The application is verified locally. Public repository publication, Cloud deployment, physical device checks, PDF and slides remain outside this run.
+The Windows preflight passed 58 tests. The expanded suite checked both notebooks and passed all 59 tests in 16.44 seconds. The credential scan covered the Git index, notebook metadata and outputs, project logs and archive members with no matches. The original model, executed notebooks and historical measurements remain unchanged.
+
+## Publication verification · 16 December 2026
+
+[Public GitHub repository](https://github.com/Insane-arch/AxleWorth) · [Open the executed notebook in Colab](https://colab.research.google.com/github/Insane-arch/AxleWorth/blob/main/AxleWorth.ipynb) · [Public screenshots](screenshots/deployment/)
+
+The public main branch first published at f5e28f49ab56eb9e16e68b2d34dba71f8f8ebaa7. Signed-out Edge rendered the GitHub repository, README images and notebook preview. Google Colab opened the notebook and displayed the recorded results. Anonymous downloads of the app, notebook, forest, model metadata, schema, viewer, Three.js and dashboard screenshot matched the Git blobs byte for byte.
+
+The release suite passed 60 tests in 17.74 seconds including duplicate and session limit checks. A fresh clone ran locally on Windows with the existing Python 3.13 environment and a process-only credential. The clone had neither the dataset nor a private TOML file. The 1366 px run confirmed the 3/8 and 8/8 live flow, final valuation and SHAP. Manual entry at 390, 768 and 1920 px agreed at PKR 5,144,341 rounded. All four pages, orbit, zoom, reset and WebGL-disabled fallback passed. See [quota controls](DEPLOYMENT_GUIDE.md#public-extraction-limits).
+
+Cloud deployment awaits account authentication. No hosted app URL, deployment logs or public valuation screenshots have been verified. Physical device checks, the final report PDF and slides are outstanding.

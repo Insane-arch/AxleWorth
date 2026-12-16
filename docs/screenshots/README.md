@@ -22,3 +22,7 @@ The hosted captures show the VS Code notebook. Captures 01 and 15 include the co
 |16-streamlit-dashboard.png|Local browser test before orbit|
 |17-vehicle-orbit.png|Local browser test after drag|
 |18-pytest.png|VS Code terminal after running .\.venv\Scripts\python.exe -m pytest -q, with command and final summary visible|
+
+## Public access
+
+Signed-out Edge captured the [repository](deployment/01-repository.png), [README](deployment/02-readme.png), [GitHub notebook preview](deployment/03-github-notebook.png) and [Colab view](deployment/04-colab.png). The dashboard and orbit images above come from the local app.

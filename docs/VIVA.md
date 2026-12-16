@@ -109,3 +109,11 @@ AxleWorth estimates historical Pakistani used-car asking prices. A person can de
 **Why compare estimates across platforms?** The same model can serialize differently on different platforms. We compare validation decisions, errors, sample estimates and SHAP sums.
 
 **Why is this regression?** An error of PKR 10,000 differs from one of PKR 1,000,000. The target is continuous. The language model supplies evidence for eight fields. The fitted forest maps those fields to a numeric estimate.
+
+## Public demonstration
+
+[Public GitHub repository](https://github.com/Insane-arch/AxleWorth) · [Open the executed notebook in Colab](https://colab.research.google.com/github/Insane-arch/AxleWorth/blob/main/AxleWorth.ipynb) · [Public screenshots](screenshots/deployment/)
+
+**Can a reviewer inspect the study without paying for API calls?** Open the saved notebook outputs or run the app manually. The fitted model and local Three.js bundle are included. Live extraction needs a private key.
+
+**Why cap requests twice?** Session limits discourage repeated submissions by one visitor. Shared limits protect the running process across visitors. New sessions and process restarts can reset these counters. Provider controls remain necessary. See [verification status](FINAL_VERIFICATION.md) before claiming a public app demo.

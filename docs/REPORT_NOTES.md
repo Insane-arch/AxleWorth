@@ -58,3 +58,9 @@ Use the seven figures under results/figures and the executed notebook. Direct pr
 ## Cross-platform evidence
 
 See [the hosted comparison](FINAL_VERIFICATION.md) for the three models, runtime, split verification, paired estimates and archive checksum. Keep the two language evaluations separate. The Linear Regression difference exceeds the strict score threshold. The selected forest agrees on all 40 sampled predictions within one paisa.
+
+## Publication evidence
+
+[Public GitHub repository](https://github.com/Insane-arch/AxleWorth) · [Open the executed notebook in Colab](https://colab.research.google.com/github/Insane-arch/AxleWorth/blob/main/AxleWorth.ipynb) · [Public screenshots](screenshots/deployment/)
+
+Cite the public notebook for the hosted CPU experiment and the [verification record](FINAL_VERIFICATION.md) for the clean checkout test. A local browser run from GitHub source does not establish public Streamlit availability. The app limits extraction per session and process. Neither prevents all abuse. Use the [deployment guide](DEPLOYMENT_GUIDE.md) for exact limits and Cloud status.
