@@ -26,3 +26,13 @@ The hosted captures show the VS Code notebook. Captures 01 and 15 include the co
 ## Public access
 
 Signed-out Edge captured the [repository](deployment/01-repository.png), [README](deployment/02-readme.png), [GitHub notebook preview](deployment/03-github-notebook.png) and [Colab view](deployment/04-colab.png). The dashboard and orbit images above come from the local app.
+
+[Live Streamlit application](https://axleworth.streamlit.app/) · [Cloud startup](deployment/05-cloud-startup.png)
+
+| Public check | Evidence |
+|---|---|
+| Showroom | [Initial view](deployment/06-valuation.png) · [Orbit](deployment/07-orbit.png) · [Fallback](deployment/16-webgl-fallback.png) |
+| English and Roman Urdu | [3/8](deployment/08-incomplete.png) · [8/8](deployment/09-complete.png) |
+| Confirmed prediction | [Price](deployment/10-estimate.png) · [SHAP](deployment/11-shap.png) |
+| Navigation | [Analytics](deployment/12-analytics.png) · [Market](deployment/13-market.png) · [System](deployment/14-system.png) |
+| Responsive layout | [390 px viewport](deployment/15-mobile.png) |

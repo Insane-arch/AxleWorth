@@ -43,4 +43,12 @@ The public main branch first published at f5e28f49ab56eb9e16e68b2d34dba71f8f8eba
 
 The release suite passed 60 tests in 17.74 seconds including duplicate and session limit checks. A fresh clone ran locally on Windows with the existing Python 3.13 environment and a process-only credential. The clone had neither the dataset nor a private TOML file. The 1366 px run confirmed the 3/8 and 8/8 live flow, final valuation and SHAP. Manual entry at 390, 768 and 1920 px agreed at PKR 5,144,341 rounded. All four pages, orbit, zoom, reset and WebGL-disabled fallback passed. See [quota controls](DEPLOYMENT_GUIDE.md#public-extraction-limits).
 
-Cloud deployment awaits account authentication. No hosted app URL, deployment logs or public valuation screenshots have been verified. Physical device checks, the final report PDF and slides are outstanding.
+## Streamlit Community Cloud
+
+[Open AxleWorth](https://axleworth.streamlit.app/) · [Startup log](screenshots/deployment/05-cloud-startup.png) · [Public screenshots](screenshots/README.md#public-access)
+
+On 16 December 2026 Community Cloud built Insane-arch/AxleWorth from main with app.py. Logs showed Python 3.13.18, installation from requirements.txt and Uvicorn startup. The two Groq settings were entered in private Cloud Secrets. Signed-out Edge loaded the Midnight Showroom and rendered the bundled Three.js sedan.
+
+The public English description filled Toyota, Corolla and 2018. The Roman Urdu follow-up filled 1,600 cc, automatic, petrol, 85,000 km and Lahore. The app withheld calculation at 3/8 and again at 8/8 until confirmation. The displayed PKR 5,144,341 agrees with the reference PKR 5,144,340.97 rounded to whole rupees. SHAP displayed the baseline and eight signed effects. These interactive checks are separate from the frozen 34-case evaluation.
+
+Valuation, Analytics, Market and System rendered at 390, 768, 1366 and 1920 CSS pixels without horizontal document overflow. Manual entry at the three other widths agreed with the live 1366 px flow. Browser tests compared rendered pixels after orbit, zoom and reset, and verified the static fallback with WebGL disabled. Physical touch and hardware GPU performance remain untested. Quota counters reset on new sessions or process restarts and cannot guarantee abuse prevention.

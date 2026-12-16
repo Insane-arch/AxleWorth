@@ -116,4 +116,4 @@ AxleWorth estimates historical Pakistani used-car asking prices. A person can de
 
 **Can a reviewer inspect the study without paying for API calls?** Open the saved notebook outputs or run the app manually. The fitted model and local Three.js bundle are included. Live extraction needs a private key.
 
-**Why cap requests twice?** Session limits discourage repeated submissions by one visitor. Shared limits protect the running process across visitors. New sessions and process restarts can reset these counters. Provider controls remain necessary. See [verification status](FINAL_VERIFICATION.md) before claiming a public app demo.
+**Why cap requests twice?** Session limits discourage repeated submissions by one visitor. Shared limits protect the running process across visitors. New sessions and process restarts can reset these counters. Provider controls remain necessary. [Open AxleWorth](https://axleworth.streamlit.app/) on Streamlit Community Cloud (Python 3.13.18). The [public test](FINAL_VERIFICATION.md#streamlit-community-cloud) checked all four pages and the two-message valuation. Show the saved screenshots if the app is asleep or the API is limited.

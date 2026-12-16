@@ -2,12 +2,16 @@
 
 **What did similar cars list for in Pakistan?** AxleWorth estimates a historical asking price in PKR from eight vehicle specifications. Describe a car in English or Roman Urdu, or fill in the form manually. Review the record before the Random Forest estimates a price.
 
+**[Open AxleWorth](https://axleworth.streamlit.app/)** · [GitHub](https://github.com/Insane-arch/AxleWorth) · [Cloud verification](docs/FINAL_VERIFICATION.md#streamlit-community-cloud)
+
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Insane-arch/AxleWorth/blob/main/AxleWorth.ipynb)
 [Executed notebook](AxleWorth.ipynb) · [Study results](docs/FINAL_VERIFICATION.md) · [Setup guide](docs/DEPLOYMENT_GUIDE.md) · [Publication evidence](docs/screenshots/deployment/)
 
 ![Midnight Showroom valuation page with the graphite sedan and vehicle form](docs/screenshots/16-streamlit-dashboard.png)
 
 ## Try the Midnight Showroom
+
+The public app runs on Streamlit Community Cloud with Python 3.13.18. See [the partial profile](docs/screenshots/deployment/08-incomplete.png), [reviewed fields](docs/screenshots/deployment/09-complete.png) and [SHAP explanation](docs/screenshots/deployment/11-shap.png). If extraction reaches its quota, enter the same fields manually.
 
 1. Enter **Toyota Corolla 2018**. Extraction fills the make, model and year. Five fields remain blank and the valuation stays disabled.
 2. Add **automatic petrol 1600cc, 85 hazar chali hai aur Lahore mein hai**. Review the engine displacement, transmission, fuel, mileage (85,000 km) and listing city.
