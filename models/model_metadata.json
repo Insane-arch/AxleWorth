@@ -1,0 +1,137 @@
+{
+  "selected": "Forest",
+  "train": 57547,
+  "test": 14339,
+  "scores": [
+    {
+      "model": "Linear",
+      "MAE": 1113382.8063697137,
+      "MSE": 8058277772597.06,
+      "RMSE": 2838710.582746515,
+      "R2": 0.6559051106238462,
+      "MAPE_pct": 53.581227005879725,
+      "fit_s": 4.356989299999896,
+      "predict_s": 0.09604730000000927,
+      "nonpositive": 1244
+    },
+    {
+      "model": "Forest",
+      "MAE": 387577.7730964006,
+      "MSE": 2070700277737.816,
+      "RMSE": 1438992.7997519015,
+      "R2": 0.9115794462406908,
+      "MAPE_pct": 11.3349950035794,
+      "fit_s": 17.674202100000002,
+      "predict_s": 0.1673875000001317,
+      "nonpositive": 0
+    },
+    {
+      "model": "CatBoost",
+      "MAE": 393168.85456424014,
+      "MSE": 2341966828990.581,
+      "RMSE": 1530348.5972126029,
+      "R2": 0.8999961480994692,
+      "MAPE_pct": 10.634137297735332,
+      "fit_s": 80.03313830000025,
+      "predict_s": 0.20071150000012494,
+      "nonpositive": 0
+    }
+  ],
+  "file": "trained.joblib",
+  "sha256": "c47c0b2ae19753e6cd0d043cf0fc38fade7b7b9456a7576d5964184f35ce7984",
+  "dataset": "2d63885e4b6faaf3edf20d07c852981ee377c34bf12324101de10fb69bfbce8e",
+  "environment": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "catboost": "1.2.10",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "requests": "2.34.2",
+    "python": "3.13.17"
+  },
+  "schema": "feature_schema.json",
+  "schema_sha256": "75cb85296b6dba108aec72efcc9ce26394df23d2f7c66ec62d102100ae31b3f0",
+  "parameters": {
+    "memory": null,
+    "steps": [
+      [
+        "columntransformer",
+        "ColumnTransformer(transformers=[('category',\n                                 OneHotEncoder(handle_unknown='ignore'),\n                                 ['make', 'model', 'transmission', 'fuel',\n                                  'city']),\n                                ('numeric', StandardScaler(),\n                                 ['year', 'engine', 'mileage'])])"
+      ],
+      [
+        "randomforestregressor",
+        "RandomForestRegressor(max_depth=18, max_features=0.35, min_samples_leaf=2,\n                      n_estimators=32, n_jobs=4, random_state=42)"
+      ]
+    ],
+    "transform_input": [
+      "X_val"
+    ],
+    "verbose": false,
+    "columntransformer": "ColumnTransformer(transformers=[('category',\n                                 OneHotEncoder(handle_unknown='ignore'),\n                                 ['make', 'model', 'transmission', 'fuel',\n                                  'city']),\n                                ('numeric', StandardScaler(),\n                                 ['year', 'engine', 'mileage'])])",
+    "randomforestregressor": "RandomForestRegressor(max_depth=18, max_features=0.35, min_samples_leaf=2,\n                      n_estimators=32, n_jobs=4, random_state=42)",
+    "columntransformer__n_jobs": null,
+    "columntransformer__remainder": "drop",
+    "columntransformer__sparse_threshold": 0.3,
+    "columntransformer__transformer_weights": null,
+    "columntransformer__transformers": [
+      [
+        "category",
+        "OneHotEncoder(handle_unknown='ignore')",
+        [
+          "make",
+          "model",
+          "transmission",
+          "fuel",
+          "city"
+        ]
+      ],
+      [
+        "numeric",
+        "StandardScaler()",
+        [
+          "year",
+          "engine",
+          "mileage"
+        ]
+      ]
+    ],
+    "columntransformer__verbose": false,
+    "columntransformer__verbose_feature_names_out": true,
+    "columntransformer__category": "OneHotEncoder(handle_unknown='ignore')",
+    "columntransformer__numeric": "StandardScaler()",
+    "columntransformer__category__categories": "auto",
+    "columntransformer__category__drop": null,
+    "columntransformer__category__dtype": "<class 'numpy.float64'>",
+    "columntransformer__category__feature_name_combiner": "concat",
+    "columntransformer__category__handle_unknown": "ignore",
+    "columntransformer__category__max_categories": null,
+    "columntransformer__category__min_frequency": null,
+    "columntransformer__category__sparse_output": true,
+    "columntransformer__numeric__copy": true,
+    "columntransformer__numeric__with_mean": true,
+    "columntransformer__numeric__with_std": true,
+    "randomforestregressor__bootstrap": true,
+    "randomforestregressor__categorical_features": null,
+    "randomforestregressor__ccp_alpha": 0.0,
+    "randomforestregressor__criterion": "squared_error",
+    "randomforestregressor__max_depth": 18,
+    "randomforestregressor__max_features": 0.35,
+    "randomforestregressor__max_leaf_nodes": null,
+    "randomforestregressor__max_samples": null,
+    "randomforestregressor__min_impurity_decrease": 0.0,
+    "randomforestregressor__min_samples_leaf": 2,
+    "randomforestregressor__min_samples_split": 2,
+    "randomforestregressor__min_weight_fraction_leaf": 0.0,
+    "randomforestregressor__monotonic_cst": null,
+    "randomforestregressor__n_estimators": 32,
+    "randomforestregressor__n_jobs": 4,
+    "randomforestregressor__oob_score": false,
+    "randomforestregressor__random_state": 42,
+    "randomforestregressor__verbose": 0,
+    "randomforestregressor__warm_start": false
+  }
+}

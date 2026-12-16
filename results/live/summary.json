@@ -1,0 +1,62 @@
+{
+  "cases": 34,
+  "case_sha256": "5f61f95c99031455ef905c1c828147b47f8c3b048bc22625204423d1127756c7",
+  "model_sha256": "c47c0b2ae19753e6cd0d043cf0fc38fade7b7b9456a7576d5964184f35ce7984",
+  "provider_model": "openai/gpt-oss-20b",
+  "status": "executed",
+  "direct_MAE": 308520.09164443857,
+  "requests": 31,
+  "field_accuracy": {
+    "make": 1,
+    "model": 1,
+    "year": 1,
+    "engine": 1,
+    "transmission": 1,
+    "fuel": 1,
+    "mileage": 1,
+    "city": 1
+  },
+  "exact_rate": 1,
+  "complete_predictions": 24,
+  "valid_response_rate": 1,
+  "failure_rate": 0,
+  "retry_rate": 0.6774193548387096,
+  "mean_seconds": 4.934898225806533,
+  "missing_rate": 1,
+  "unsupported_rate": 1,
+  "mean_absolute_error": 308520.09164443857,
+  "mean_direct_difference": 3.710738383233547e-10,
+  "mean_direct_error": 308520.09164443857,
+  "absent_slots_checked": 16,
+  "hallucinated_fields": 0,
+  "hallucination_rate": 0.0,
+  "complete_cases": 24,
+  "coverage": 1.0,
+  "MAE_delta": 0.0,
+  "groups": {
+    "complete": {
+      "passed": 24,
+      "total": 24
+    },
+    "missing": {
+      "passed": 4,
+      "total": 4
+    },
+    "conflict": {
+      "passed": 1,
+      "total": 1
+    },
+    "ambiguous": {
+      "passed": 1,
+      "total": 1
+    },
+    "injection": {
+      "passed": 1,
+      "total": 1
+    },
+    "unsupported": {
+      "passed": 3,
+      "total": 3
+    }
+  }
+}

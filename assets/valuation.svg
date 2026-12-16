@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" fill="none" stroke="#9C968A">
+<defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#dad9d6"/><stop offset=".19" stop-color="#44484b"/><stop offset=".45" stop-color="#858789"/><stop offset=".54" stop-color="#33363b"/><stop offset=".88" stop-color="#101115"/><stop offset="1" stop-color="#55575a"/></linearGradient></defs>
+<path d="M14 200A186 186 0 0 1 386 200" stroke="url(#metal)" stroke-width="7"/><path transform="rotate(0 200 200)" d="M26 200h23" stroke-width="2"/>
+<path transform="rotate(4.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(9 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(13.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(18 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(22.5 200 200)" d="M26 200h23" stroke-width="2"/>
+<path transform="rotate(27 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(31.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(36 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(40.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(45 200 200)" d="M26 200h23" stroke-width="2"/>
+<path transform="rotate(49.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(54 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(58.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(63 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(67.5 200 200)" d="M26 200h23" stroke-width="2"/>
+<path transform="rotate(72 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(76.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(81 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(85.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(90 200 200)" d="M26 200h23" stroke-width="2"/>
+<path transform="rotate(94.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(99 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(103.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(108 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(112.5 200 200)" d="M26 200h23" stroke-width="2"/>
+<path transform="rotate(117 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(121.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(126 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(130.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(135 200 200)" d="M26 200h23" stroke-width="2"/>
+<path transform="rotate(139.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(144 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(148.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(153 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(157.5 200 200)" d="M26 200h23" stroke-width="2"/>
+<path transform="rotate(162 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(166.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(171 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(175.5 200 200)" d="M26 200h10" stroke-width="2"/>
+<path transform="rotate(180 200 200)" d="M26 200h23" stroke-width="2"/><path d="M50 200A150 150 0 0 1 350 200" stroke="#33363b"/></svg>

@@ -1,0 +1,9 @@
+{
+  "cases": 34,
+  "case_sha256": "5f61f95c99031455ef905c1c828147b47f8c3b048bc22625204423d1127756c7",
+  "model_sha256": "c47c0b2ae19753e6cd0d043cf0fc38fade7b7b9456a7576d5964184f35ce7984",
+  "provider_model": "openai/gpt-oss-20b",
+  "status": "not run",
+  "results": [],
+  "direct_MAE": 308520.09164443845
+}

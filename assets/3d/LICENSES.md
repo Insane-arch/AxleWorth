@@ -1,0 +1,4 @@
+# Showroom assets
+
+- **Graphite concept sedan** in showroom.html. Original procedural body panels, glass, rims, lighting environment and controls created for AxleWorth with OpenAI Codex assistance. Source is this project. No external vehicle, logo, texture or model was imported. The illustration and local vehicle.svg fallback are project assets. No independent third-party attribution applies. No separate open-source grant for the artwork is implied.
+- **Three.js 0.160.1** by the three.js authors. The unmodified three.min.js build and [MIT copyright and permission notice](THREE-LICENSE.txt) came from the [npm release](https://www.npmjs.com/package/three/v/0.160.1). The package SHA-512 was checked against npm metadata. Retain the license with distributions. No CDN calls or GLB downloads occur at runtime.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190" fill="none" stroke="#9C968A">
+<defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#dad9d6"/><stop offset=".19" stop-color="#44484b"/><stop offset=".45" stop-color="#858789"/><stop offset=".54" stop-color="#33363b"/><stop offset=".88" stop-color="#101115"/><stop offset="1" stop-color="#55575a"/></linearGradient></defs>
+<g transform="translate(95 95)"><g id="rim" stroke="#6d7173"><circle r="86" fill="#08090a" stroke="#1f2022" stroke-width="5"/><circle r="78" stroke-dasharray="1 4" stroke="#333"/><circle r="65" fill="url(#metal)"/><circle r="60" fill="#111214"/><circle r="48" fill="#48484a"/><circle r="40" stroke-dasharray="2 6" stroke-width="5" stroke="#17181b"/><path d="M32-26Q63-29 49 22L33 19Z" fill="#918777"/>
+<path transform="rotate(0)" d="M-7-9L-12-60H-5L5-28L10-59H15L6-9Z" fill="url(#metal)"/>
+<path transform="rotate(36)" d="M-7-9L-12-60H-5L5-28L10-59H15L6-9Z" fill="url(#metal)"/>
+<path transform="rotate(72)" d="M-7-9L-12-60H-5L5-28L10-59H15L6-9Z" fill="url(#metal)"/>
+<path transform="rotate(108)" d="M-7-9L-12-60H-5L5-28L10-59H15L6-9Z" fill="url(#metal)"/>
+<path transform="rotate(144)" d="M-7-9L-12-60H-5L5-28L10-59H15L6-9Z" fill="url(#metal)"/>
+<path transform="rotate(180)" d="M-7-9L-12-60H-5L5-28L10-59H15L6-9Z" fill="url(#metal)"/>
+<path transform="rotate(216)" d="M-7-9L-12-60H-5L5-28L10-59H15L6-9Z" fill="url(#metal)"/>
+<path transform="rotate(252)" d="M-7-9L-12-60H-5L5-28L10-59H15L6-9Z" fill="url(#metal)"/>
+<path transform="rotate(288)" d="M-7-9L-12-60H-5L5-28L10-59H15L6-9Z" fill="url(#metal)"/>
+<path transform="rotate(324)" d="M-7-9L-12-60H-5L5-28L10-59H15L6-9Z" fill="url(#metal)"/>
+<circle r="17" fill="#212328"/><circle r="9" fill="url(#metal)"/><circle transform="rotate(0)" cy="-13" r="2" fill="#aaa"/>
+<circle transform="rotate(72)" cy="-13" r="2" fill="#aaa"/>
+<circle transform="rotate(144)" cy="-13" r="2" fill="#aaa"/>
+<circle transform="rotate(216)" cy="-13" r="2" fill="#aaa"/>
+<circle transform="rotate(288)" cy="-13" r="2" fill="#aaa"/></g></g></svg>

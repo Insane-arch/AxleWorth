@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0c0e;color:#d7d5d0;font:12px system-ui}
+main{height:242px;position:relative;background:radial-gradient(ellipse at 50% 77%,#2b2d30,transparent 69%)}
+canvas,img{display:block;width:100%;height:100%;object-fit:contain;touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing} [hidden]{display:none}
+footer{display:flex;justify-content:center;gap:6px;align-items:center}
+button{background:#141518;color:inherit;border:1px solid #45474a;border-radius:4px;min-width:40px;height:40px;font:16px system-ui}
+button:last-child{font-size:13px;padding:0 14px}button:hover,button:focus-visible{border-color:#d7d5d0;cursor:pointer}
+p{text-align:center;color:#bdb9b1;margin:7px 0}
+</style>
+<main><img src="FALLBACK" alt="Illustrative graphite sedan"><canvas hidden tabindex="0" aria-label="3D sedan. Drag horizontally or use arrow keys to rotate. Plus and minus zoom. Home resets."></canvas></main>
+<footer hidden><button aria-label="Rotate left">‹</button><button aria-label="Rotate right">›</button><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button>Reset</button></footer>
+<p>Illustrative concept · static view</p>
+<script>LIBRARY</script>
+<script>
+const canvas=document.querySelector('canvas'), still=document.querySelector('img')
+const toolbar=document.querySelector('footer'), caption=document.querySelector('p')
+function fallback(){
+  still.hidden=false
+  canvas.hidden=toolbar.hidden=true
+  caption.textContent='Illustrative concept · static view'
+}
+canvas.addEventListener('webglcontextlost',fallback)
+try {
+  const T=THREE, scene=new T.Scene(), camera=new T.PerspectiveCamera(27,1,.1,50)
+  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+  const pi=Math.PI
+  function material(color,metalness=0,roughness=.45){
+    return new T.MeshStandardMaterial({color,metalness,roughness,side:T.DoubleSide})
+  }
+  const paint=material(0x54585e,.76,.24), trim=material(0x16181a,.42)
+  const glass=material(0x101923,.56,.11), silver=material(0xcacbcb,.8,.23)
+  const rubber=material(0x101012,0,.88), brake=material(0x6b6965,.5)
+  const white=new T.MeshBasicMaterial({color:0xfff9e5}), red=new T.MeshBasicMaterial({color:0xb53c36})
+  function mesh(shape,finish,x=0,y=0,z=0){
+    const m=new T.Mesh(shape,finish)
+    m.position.set(x,y,z)
+    scene.add(m)
+    return m
+  }
+  function box(f,x,y,z,w,h,d){
+    return mesh(new T.BoxGeometry(w,h,d),f,x,y,z)
+  }
+  function line(f,r,points){
+    const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)))
+    mesh(new T.TubeGeometry(curve,32,r,6,false),f)
+  }
+  // Join successive transverse sections into one smooth indexed surface.
+  function skin(rows,finish){
+    const n=rows[0].length, indices=[]
+    for(let i=1;i<rows.length;i++)for(let j=1;j<n;j++){
+      const a=(i-1)*n+j-1
+      indices.push(a,a+n,a+1,a+1,a+n,a+n+1)
+    }
+    const geo=new T.BufferGeometry()
+    geo.setAttribute('position',new T.Float32BufferAttribute(rows.flat(2),3))
+    geo.setIndex(indices)
+    geo.computeVertexNormals()
+    mesh(geo,finish)
+  }
+  const profile=[[-2.43,.91,.68],[-2.32,1.01,.87],[-1.65,1.06,.97],[-.45,1.02,.94],[.8,1,.93],[1.53,.98,.97],[2.2,.85,.89],[2.45,.74,.7]]
+  function sample(x,k){
+    let i=1
+    while(i<profile.length-1 && x>profile[i][0])i++
+    const a=profile[i-1], b=profile[i]
+    return a[k]+(b[k]-a[k])*(x-a[0])/(b[0]-a[0])
+  }
+  const body=[]
+  for(let i=0;i<=200;i++){
+    const x=-2.43+4.88*i/200,h=sample(x,1),w=sample(x,2)
+    const dx=Math.abs(x)-1.54
+    const arch=Math.abs(dx)<.452?.422+Math.sqrt(.452**2-dx**2):.18
+    const side=[[h-.05,w*.93],[h-.09,w],[h-.14,w*1.01],[h-.17,w],[.46,w*.99],[.24,w*.97],[.18,w],[.15,w*.92]]
+    const edge=s=>side.map(([y,z])=>[x,Math.max(arch,y),z*s])
+    body.push([...edge(-1).reverse(),[x,h,-w*.68],[x,h+.02,0],[x,h,w*.68],...edge(1)])
+  }
+  skin(body,paint)
+  box(trim,0,.33,0,4.68,.29,1.41)
+  // Roof, front windscreen, rear screen and continuous window surrounds.
+  const roof=[[-1.81,1.05,.82],[-1.18,1.37,.72],[-.9,1.46,.68],[-.55,1.5,.665],[.22,1.48,.67],[.46,1.41,.69],[1.17,1,.82]]
+  const sections=roof.map(([x,y,z])=>[[x,y,-z],[x,y+.05,-z*.68],[x,y+.065,0],[x,y+.05,z*.68],[x,y,z]])
+  skin(sections.slice(0,3),glass)
+  skin(sections.slice(2,6),paint)
+  skin(sections.slice(5),glass)
+  for(const s of [-1,1]){
+    const top=roof.map(([x,y,z])=>[x,y,s*z])
+    skin(top.map(([x,y,z])=>[[x,y,z],[x,sample(x,1)-.025,.89*s]]),glass)
+    line(paint,.037,top)
+    line(silver,.009,[[-1.8,1.04,.89*s],[-.4,1,.89*s],[1.17,.98,.89*s]])
+    line(trim,.042,[[-.34,1.5,.67*s],[-.27,1,.89*s]])
+    line(paint,.075,[[-1.75,1.07,.835*s],[-1.14,1.37,.72*s]])
+    line(paint,.028,[[.43,1.42,.69*s],[1.14,1,.82*s]])
+    for(const x of [-1.03,-.24,.99]){
+      const z=sample(x,2)*s
+      line(trim,.006,[[x,.98,z*.96],[x+.01,.84,z*1.015],[x-.03,.51,z],[x-.07,.24,z*.986]])
+    }
+    for(const x of [-.93,-.12])box(silver,x,.87,s*sample(x,2)*1.017,.17,.022,.018)
+    line(trim,.025,[[.84,1,.86*s],[.77,1.05,1.025*s]])
+    mesh(new T.SphereGeometry(1,24,12),paint,.77,1.073,1.04*s).scale.set(.119,.06,.103)
+    box(trim,0,.18,.943*s,2.17,.07,.07)
+    line(silver,.009,[[-1.1,.215,.977*s],[0,.21,.967*s],[1.1,.215,.977*s]])
+    line(trim,.032,[[2.46,.674,.34*s],[2.44,.682,.714*s],[2.21,.773,.898*s],[2.04,.81,.927*s]])
+    line(white,.015,[[2.479,.68,.37*s],[2.46,.7,.705*s],[2.219,.79,.898*s],[2.06,.826,.924*s]])
+    line(red,.028,[[-2.452,.803,0],[-2.451,.817,.676*s],[-2.33,.89,.876*s],[-2.11,.94,.913*s]])
+    line(paint,.011,[[1.12,1.017,.6*s],[1.68,.968,.59*s],[2.34,.799,.35*s]])
+    for(const x of [-1.54,1.54]){
+      const y=.41,z=.865*s
+      function disc(r,depth,offset,finish){
+        mesh(new T.CylinderGeometry(r,r,depth,56),finish,x,y,z+s*offset).rotation.x=pi/2
+      }
+      disc(.385,.24,0,rubber)
+      mesh(new T.TorusGeometry(.344,.066,18,60),rubber,x,y,z+s*.073)
+      disc(.302,.016,.122,trim)
+      disc(.247,.016,.134,brake)
+      disc(.193,.012,.145,trim)
+      mesh(new T.TorusGeometry(.295,.013,10,64),silver,x,y,z+s*.149)
+      for(let i=0;i<10;i++){
+        const a=i*pi/5
+        box(silver,x+.172*Math.cos(a),y+.172*Math.sin(a),z+s*.153,.24,.03,.026).rotation.z=a+.105*s
+        box(trim,x+.062*Math.cos(a),y+.062*Math.sin(a),z+s*.178,.012,.012,.01)
+      }
+      disc(.078,.027,.16,silver)
+      disc(.043,.016,.176,trim)
+    }
+  }
+  for(const [x,h] of [[2.435,.74],[-2.414,.91]]){
+    box(paint,x,h/2+.085,0,.056,h-.17,1.405)
+    box(trim,x*1.008,.196,0,.084,.066,1.48)
+  }
+  box(trim,2.476,.43,0,.032,.35,1.28)
+  for(let k=-4;k<=4;k++)box(brake,2.496,.43+k*.035,0,.009,.008,1.22)
+  box(trim,2.504,.46,0,.02,.16,.61)
+  box(silver,2.518,.46,0,.01,.025,.2)
+  box(trim,-2.45,.295,0,.048,.14,1.24)
+  // A locally painted studio environment reflects across the metallic surfaces.
+  const env=document.createElement('canvas')
+  env.width=512; env.height=256
+  const ctx=env.getContext('2d')
+  ctx.fillStyle='#202127';ctx.fillRect(0,0,512,256)
+  for(const [x,y,w,h] of [[0,48,512,26],[30,89,143,18],[250,102,160,12],[0,147,512,5]]){
+    ctx.fillStyle='#f5f3ee';ctx.fillRect(x,y,w,h)
+  }
+  scene.environment=new T.CanvasTexture(env)
+  scene.environment.mapping=T.EquirectangularReflectionMapping
+  scene.add(new T.HemisphereLight(0xfafaff,0x675f55,1.25))
+  for(const [x,y,z,intensity] of [[3,5,4,2.6],[-4,2,-3,3.5]]){
+    const light=new T.DirectionalLight(0xfff9f1,intensity)
+    light.position.set(x,y,z)
+    scene.add(light)
+  }
+  const shade=document.createElement('canvas')
+  shade.width=shade.height=128
+  const ink=shade.getContext('2d'),fade=ink.createRadialGradient(64,64,14,64,64,64)
+  fade.addColorStop(0,'black');fade.addColorStop(.61,'#000e');fade.addColorStop(1,'#0000')
+  ink.fillStyle=fade;ink.fillRect(0,0,128,128)
+  mesh(new T.PlaneGeometry(7,3.7),new T.MeshBasicMaterial({map:new T.CanvasTexture(shade),transparent:true}),0,0,0).rotation.x=-pi/2
+  let angle=.65,zoom=1,previous
+  function draw(){
+    const w=canvas.parentNode.clientWidth,h=canvas.parentNode.clientHeight
+    if(!w)return
+    renderer.setSize(w,h,false)
+    camera.aspect=w/h
+    camera.updateProjectionMatrix()
+    const distance=Math.max(5.95,11.75/camera.aspect)/zoom
+    camera.position.set(distance*Math.sin(angle),.77+.22*distance,distance*Math.cos(angle))
+    camera.lookAt(0,.74,0)
+    renderer.render(scene,camera)
+  }
+  function move(key){
+    if(key==='Home'){angle=.65;zoom=1}
+    if(key==='ArrowLeft')angle-=pi/8
+    if(key==='ArrowRight')angle+=pi/8
+    if(key==='+'||key==='-')zoom=Math.min(1.6,Math.max(.75,zoom+(key==='+'?.12:-.12)))
+    draw()
+  }
+  const keys=['ArrowLeft','ArrowRight','-','+','Home']
+  toolbar.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>move(keys[i]))
+  canvas.onkeydown=e=>{if(keys.includes(e.key)){e.preventDefault();move(e.key)}}
+  canvas.onpointerdown=e=>{previous=e.clientX;canvas.setPointerCapture(e.pointerId)}
+  canvas.onpointermove=e=>{
+    if(previous===undefined)return
+    angle+=(e.clientX-previous)*2*pi/canvas.clientWidth
+    previous=e.clientX
+    draw()
+  }
+  canvas.onlostpointercapture=()=>{previous=undefined}
+  canvas.hidden=toolbar.hidden=false
+  still.hidden=true
+  caption.textContent='Illustrative concept · drag to orbit'
+  draw()
+  new ResizeObserver(draw).observe(canvas.parentNode)
+} catch { fallback() }
+</script></html>

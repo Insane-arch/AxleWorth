@@ -1,0 +1,119 @@
+{
+  "shape": [
+    77878,
+    14
+  ],
+  "sha256": "2d63885e4b6faaf3edf20d07c852981ee377c34bf12324101de10fb69bfbce8e",
+  "types": {
+    "addref": "int64",
+    "city": "str",
+    "assembly": "str",
+    "body": "str",
+    "make": "str",
+    "model": "str",
+    "year": "float64",
+    "engine": "float64",
+    "transmission": "str",
+    "fuel": "str",
+    "color": "str",
+    "registered": "str",
+    "mileage": "int64",
+    "price": "float64"
+  },
+  "missing": {
+    "addref": 0,
+    "city": 0,
+    "assembly": 53689,
+    "body": 8904,
+    "make": 0,
+    "model": 0,
+    "year": 4779,
+    "engine": 3,
+    "transmission": 0,
+    "fuel": 906,
+    "color": 1480,
+    "registered": 0,
+    "mileage": 0,
+    "price": 583
+  },
+  "distinct": {
+    "addref": 77878,
+    "city": 297,
+    "assembly": 1,
+    "body": 21,
+    "make": 68,
+    "model": 435,
+    "year": 33,
+    "engine": 229,
+    "transmission": 2,
+    "fuel": 3,
+    "color": 396,
+    "registered": 121,
+    "mileage": 9345,
+    "price": 2323
+  },
+  "duplicate_ids": 0,
+  "duplicates": 0,
+  "duplicates_without_id": 388,
+  "repeated_profiles": 6715,
+  "pairs": 465,
+  "numeric": {
+    "year": {
+      "count": 73099.0,
+      "mean": 2012.8126102956264,
+      "std": 7.5166847126095035,
+      "min": 1990.0,
+      "25%": 2007.0,
+      "50%": 2015.0,
+      "75%": 2019.0,
+      "max": 2022.0
+    },
+    "engine": {
+      "count": 77875.0,
+      "mean": 1408.0725501123595,
+      "std": 704.4599469401828,
+      "min": 3.0,
+      "25%": 1000.0,
+      "50%": 1300.0,
+      "75%": 1600.0,
+      "max": 15000.0
+    },
+    "mileage": {
+      "count": 77878.0,
+      "mean": 91109.19275019903,
+      "std": 89275.33617267045,
+      "min": 1.0,
+      "25%": 34000.0,
+      "50%": 80000.0,
+      "75%": 123456.0,
+      "max": 1000000.0
+    },
+    "price": {
+      "count": 77295.0,
+      "mean": 3883231.761433469,
+      "std": 5759480.189512203,
+      "min": 110000.0,
+      "25%": 1450000.0,
+      "50%": 2700000.0,
+      "75%": 4500000.0,
+      "max": 529000000.0
+    }
+  },
+  "clean_distinct": {
+    "addref": 71886,
+    "city": 291,
+    "assembly": 2,
+    "body": 22,
+    "make": 63,
+    "model": 396,
+    "year": 33,
+    "engine": 158,
+    "transmission": 2,
+    "fuel": 3,
+    "color": 376,
+    "registered": 113,
+    "mileage": 8828,
+    "price": 2159
+  },
+  "median_price": 2700000.0
+}

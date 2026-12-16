@@ -1,0 +1,9561 @@
+{
+  "fields": [
+    "make",
+    "model",
+    "year",
+    "engine",
+    "transmission",
+    "fuel",
+    "mileage",
+    "city"
+  ],
+  "types": {
+    "make": "str",
+    "model": "str",
+    "year": "int64",
+    "engine": "int64",
+    "transmission": "str",
+    "fuel": "str",
+    "mileage": "int64",
+    "city": "str"
+  },
+  "categories": {
+    "make": [
+      "Adam",
+      "Audi",
+      "Austin",
+      "BAIC",
+      "BMW",
+      "Bentley",
+      "Buick",
+      "Cadillac",
+      "Changan",
+      "Chery",
+      "Chevrolet",
+      "Chrysler",
+      "Classic",
+      "DFSK",
+      "Daehan",
+      "Daewoo",
+      "Daihatsu",
+      "Datsun",
+      "Dodge",
+      "FAW",
+      "Fiat",
+      "Ford",
+      "GMC",
+      "Haval",
+      "Hino",
+      "Honda",
+      "Hummer",
+      "Hyundai",
+      "Isuzu",
+      "JAC",
+      "JMC",
+      "JW",
+      "Jaguar",
+      "Jeep",
+      "KIA",
+      "Land",
+      "Lexus",
+      "MG",
+      "MINI",
+      "Master",
+      "Mazda",
+      "Mercedes",
+      "Mitsubishi",
+      "Nissan",
+      "Others",
+      "Peugeot",
+      "Porsche",
+      "Power",
+      "Prince",
+      "Proton",
+      "Range",
+      "Roma",
+      "Sogo",
+      "SsangYong",
+      "Subaru",
+      "Suzuki",
+      "Toyota",
+      "United",
+      "Volkswagen",
+      "Volvo",
+      "ZOTYE"
+    ],
+    "model": [
+      "1",
+      "1000",
+      "1300",
+      "2",
+      "2008",
+      "206",
+      "3",
+      "300",
+      "323",
+      "350Z",
+      "370Z",
+      "5",
+      "500",
+      "6",
+      "626",
+      "7",
+      "86",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A800",
+      "AD",
+      "APV",
+      "Accent",
+      "Accord",
+      "Acty",
+      "Airwave",
+      "Allion",
+      "Alpha",
+      "Alphard",
+      "Alsvin",
+      "Altezza",
+      "Alto",
+      "Amarok",
+      "Aqua",
+      "Atrai",
+      "Auris",
+      "Avanza",
+      "Avensis",
+      "Aveo",
+      "Axela",
+      "Aygo",
+      "Azwagon",
+      "B",
+      "B2200",
+      "BJ40",
+      "BR-V",
+      "Baleno",
+      "Beat",
+      "Bego",
+      "Belta",
+      "Benz",
+      "Bezza",
+      "Blue",
+      "Bluebird",
+      "Bolan",
+      "Bongo",
+      "Boon",
+      "Bravo",
+      "Brio",
+      "Bt",
+      "C-HR",
+      "C37",
+      "CR-V",
+      "CR-Z",
+      "CS35",
+      "CT200h",
+      "CX70T",
+      "Cami",
+      "Camry",
+      "Cappuccino",
+      "Caravan",
+      "Carol",
+      "Carrier",
+      "Carry",
+      "Cars",
+      "Cast",
+      "Cayenne",
+      "Cedric",
+      "Cefiro",
+      "Celerio",
+      "Celica",
+      "Cerato",
+      "Cervo",
+      "Challenger",
+      "Charade",
+      "Chaser",
+      "Cherokee",
+      "Cherry",
+      "Chitral",
+      "Ciaz",
+      "Cielo",
+      "City",
+      "Civic",
+      "Classic",
+      "Clipper",
+      "Coaster",
+      "Colorado",
+      "Continental",
+      "Coo",
+      "Cooper",
+      "Copen",
+      "Corolla",
+      "Corona",
+      "Corvette",
+      "Coupe",
+      "Cressida",
+      "Cross",
+      "Crown",
+      "Cruze",
+      "Cts",
+      "Cube",
+      "Cultus",
+      "Cuore",
+      "Cx3",
+      "Cx7",
+      "D-Max",
+      "Dayz",
+      "Dias",
+      "Duet",
+      "EK",
+      "Ek",
+      "Elantra",
+      "Escalade",
+      "Esquire",
+      "Esse",
+      "Estima",
+      "Every",
+      "Excel",
+      "Exclusive",
+      "F",
+      "FX",
+      "Family",
+      "Feroza",
+      "Fiesta",
+      "Fit",
+      "Fj",
+      "Flair",
+      "Forester",
+      "Forland",
+      "Fortuner",
+      "Foton",
+      "Freed",
+      "Frontier",
+      "GS",
+      "Galant",
+      "Gen",
+      "Gilgit",
+      "Gladiator",
+      "Glory",
+      "Golf",
+      "Grace",
+      "Grand",
+      "Grandis",
+      "H-100",
+      "H2",
+      "H6",
+      "HR-V",
+      "HS",
+      "Harrier",
+      "Hiace",
+      "Hijet",
+      "Hilux",
+      "Hongqi",
+      "Hustler",
+      "I",
+      "ISIS",
+      "IST",
+      "Ignis",
+      "Impreza",
+      "Insight",
+      "Inspire",
+      "Integra",
+      "Ioniq",
+      "Jade",
+      "Jiaxing",
+      "Jimny",
+      "Jolion",
+      "Joy",
+      "Juke",
+      "K01",
+      "K07",
+      "Kaghan",
+      "Kalash",
+      "Karvaan",
+      "Kei",
+      "Khyber",
+      "Kicks",
+      "Kix",
+      "Kizashi",
+      "Kona",
+      "L200",
+      "L300",
+      "LS",
+      "LX",
+      "Lancer",
+      "Land",
+      "Liana",
+      "Life",
+      "Lite",
+      "Lucida",
+      "M",
+      "M8",
+      "M9",
+      "MR",
+      "MR2",
+      "MX",
+      "March",
+      "Margalla",
+      "Mark",
+      "Matiz",
+      "Mega",
+      "Mehran",
+      "Mini",
+      "Minica",
+      "Minicab",
+      "Mira",
+      "Mirage",
+      "Mobilio",
+      "Moco",
+      "Move",
+      "Mulsanne",
+      "Mustang",
+      "N",
+      "NKR",
+      "Navara",
+      "New",
+      "Niro",
+      "Noah",
+      "Note",
+      "Nv350",
+      "Nx",
+      "Optra",
+      "Oshan",
+      "Other",
+      "Otti",
+      "Pajero",
+      "Palette",
+      "Panamera",
+      "Passo",
+      "Patrol",
+      "Pearl",
+      "Picanto",
+      "Pickup",
+      "Pino",
+      "Pixis",
+      "Platz",
+      "Pleo",
+      "Polo",
+      "Porte",
+      "Potohar",
+      "Prado",
+      "Premio",
+      "Pride",
+      "Primera",
+      "Prius",
+      "Probox",
+      "Q2",
+      "Q3",
+      "Q7",
+      "QQ",
+      "Qashqai",
+      "R1",
+      "R2",
+      "RX",
+      "RX8",
+      "Racer",
+      "Ractis",
+      "Raize",
+      "Ram",
+      "Ranger",
+      "Raum",
+      "Rav4",
+      "Ravi",
+      "Revo",
+      "Rexton",
+      "Rio",
+      "Roadmaster",
+      "Rocky",
+      "Roomy",
+      "Roox",
+      "Rover",
+      "Rush",
+      "Rvr",
+      "S",
+      "S660",
+      "Safari",
+      "Saga",
+      "Sambar",
+      "Santa",
+      "Santro",
+      "Sc",
+      "Scrum",
+      "Senova",
+      "Serena",
+      "Shahbaz",
+      "Shehzore",
+      "Sienta",
+      "Sierra",
+      "Sirion",
+      "Sirius",
+      "Sj410",
+      "Skyline",
+      "Solio",
+      "Sonata",
+      "Sonica",
+      "Sorento",
+      "Spacia",
+      "Spark",
+      "Spectra",
+      "Spike",
+      "Sportage",
+      "Sprinter",
+      "Staria",
+      "Stavic",
+      "Stella",
+      "Stonic",
+      "Storia",
+      "Stream",
+      "Succeed",
+      "Sunny",
+      "Surf",
+      "Swift",
+      "Sx4",
+      "T6",
+      "TT",
+      "Tacoma",
+      "Taft",
+      "Tank",
+      "Tanto",
+      "Terios",
+      "Terracan",
+      "Thats",
+      "Thor",
+      "Tiggo",
+      "Tiida",
+      "Titan",
+      "Today",
+      "Toppo",
+      "Town",
+      "Transit",
+      "Trooper",
+      "Tucson",
+      "Tundra",
+      "UNI-T",
+      "Uno",
+      "Up",
+      "V2",
+      "V40",
+      "Vamos",
+      "Vezel",
+      "Vigus",
+      "Vitara",
+      "Vitz",
+      "Voxy",
+      "Wagon",
+      "Wake",
+      "Wingroad",
+      "Wish",
+      "Wrangler",
+      "X",
+      "X-PV",
+      "X1",
+      "X2",
+      "X200",
+      "X3",
+      "X5",
+      "X70",
+      "XF",
+      "XL7",
+      "Xbee",
+      "Xenia",
+      "Xjs",
+      "Yaris",
+      "Z",
+      "Z100",
+      "Z3",
+      "Z4",
+      "ZS",
+      "Zest",
+      "iQ"
+    ],
+    "transmission": [
+      "Automatic",
+      "Manual"
+    ],
+    "fuel": [
+      "Diesel",
+      "Hybrid",
+      "Petrol"
+    ],
+    "city": [
+      "Abbottabad",
+      "Abdul",
+      "Adda",
+      "Ahmed",
+      "Akora",
+      "Ali",
+      "Alipur",
+      "Allahabad",
+      "Arifwala",
+      "Attock",
+      "Badin",
+      "Bahawalnagar",
+      "Bahawalpur",
+      "Balakot",
+      "Bannu",
+      "Basirpur",
+      "Bat",
+      "Benz",
+      "Bhai",
+      "Bhakkar",
+      "Bhalwal",
+      "Bhan",
+      "Bhera",
+      "Bhimber",
+      "Bhuawana",
+      "Buchay",
+      "Buner",
+      "Burewala",
+      "Chak",
+      "Chaklala",
+      "Chaksawari",
+      "Chakwal",
+      "Charsadda",
+      "Chashma",
+      "Chawinda",
+      "Chenab",
+      "Chichawatni",
+      "Chiniot",
+      "Chishtian",
+      "Chowha",
+      "Chowk",
+      "Chunian",
+      "D.G.Khan",
+      "Dadu",
+      "Dadyal",
+      "Daharki",
+      "Dargai",
+      "Darya",
+      "Daska",
+      "Daulatpur",
+      "Depal",
+      "Dera",
+      "Digri",
+      "Dijkot",
+      "Dina",
+      "Dinga",
+      "Dir",
+      "Doltala",
+      "Dunia",
+      "Esa",
+      "Faisalabad",
+      "Faqirwali",
+      "Farooqabad",
+      "Fateh",
+      "Fort",
+      "Gaggo",
+      "Gambat",
+      "Garh",
+      "Gharo",
+      "Ghazi",
+      "Ghotki",
+      "Gilgit",
+      "Gojra",
+      "Guddu",
+      "Gujar",
+      "Gujranwala",
+      "Gujrat",
+      "Gwadar",
+      "Hafizabad",
+      "Hala",
+      "Hangu",
+      "Harappa",
+      "Haripur",
+      "Haroonabad",
+      "Hasilpur",
+      "Hassan",
+      "Hattar",
+      "Hattian",
+      "Havali",
+      "Hawilian",
+      "Hayatabad",
+      "Hazro",
+      "Head",
+      "Hub-Balochistan",
+      "Hujra",
+      "Hyderabad",
+      "Iskandarabad",
+      "Islamabad",
+      "Jacobabad",
+      "Jahaniya",
+      "Jalalpur",
+      "Jampur",
+      "Jamrud",
+      "Jamshoro",
+      "Jand",
+      "Jandanwala",
+      "Jaranwala",
+      "Jatlaan",
+      "Jatoi",
+      "Jauharabad",
+      "Jehangira",
+      "Jhand",
+      "Jhang",
+      "Jhelum",
+      "Kabirwala",
+      "Kacha",
+      "Kahuta",
+      "Kala",
+      "Kallar",
+      "Kallur",
+      "Kamalia",
+      "Kamoke",
+      "Kamra",
+      "Kandh",
+      "Kandiaro",
+      "Karachi",
+      "Karak",
+      "Karoor",
+      "Karore",
+      "Kashmir",
+      "Kashmore",
+      "Kasur",
+      "Khairpur",
+      "Khan",
+      "Khandabad",
+      "Khanewal",
+      "Khangarh",
+      "Khanpur",
+      "Khanqah",
+      "Kharian",
+      "Khewra",
+      "Khudian",
+      "Khurrianwala",
+      "Khushab",
+      "Khuzdar",
+      "Khyber",
+      "Klaske",
+      "Kohat",
+      "Kot",
+      "Kotla",
+      "Kotli",
+      "Kotri",
+      "Kunjah",
+      "Kunri",
+      "Lahore",
+      "Lakki",
+      "Lala",
+      "Laliah",
+      "Larkana",
+      "Lasbela",
+      "Layyah",
+      "Liaqat",
+      "Lodhran",
+      "Lower",
+      "Malakand",
+      "Malakwal",
+      "Mamu",
+      "Mandi",
+      "Mandra",
+      "Manga",
+      "Mangla",
+      "Mansehra",
+      "Mardan",
+      "Matli",
+      "Mehrabpur",
+      "Melsi",
+      "Mian",
+      "Minchanabad",
+      "Mingora",
+      "Mirpur",
+      "Mithi",
+      "More",
+      "Morgah",
+      "Moro",
+      "Multan",
+      "Muridke",
+      "Murree",
+      "Muzaffar",
+      "Muzaffarabad",
+      "Nankana",
+      "Narang",
+      "Narowal",
+      "Naseerabad",
+      "Naukot",
+      "Nawabshah",
+      "New",
+      "Nilore",
+      "Noshero",
+      "Nowshera",
+      "Okara",
+      "Other",
+      "Pak",
+      "Pano",
+      "Pasrur",
+      "Pattoki",
+      "Peshawar",
+      "Phalia",
+      "Phool",
+      "Pind",
+      "Pindi",
+      "Piplan",
+      "Pir",
+      "Qasba",
+      "Qazi",
+      "Qila",
+      "Quaid",
+      "Quetta",
+      "Rahim",
+      "Rahwali",
+      "Raiwind",
+      "Rajana",
+      "Rajanpur",
+      "Ranipur",
+      "Rawalakot",
+      "Rawalpindi",
+      "Rawat",
+      "Renala",
+      "Risalpur",
+      "Sadiqabad",
+      "Sahiwal",
+      "Samanabad",
+      "Sambrial",
+      "Sanghar",
+      "Sangla",
+      "Sara",
+      "Sara-E-Alamgir",
+      "Sarai",
+      "Sargodha",
+      "Satiana",
+      "Sehwan",
+      "Shah",
+      "Shahdad",
+      "Shahdara",
+      "Shahpur",
+      "Shakargarh",
+      "Shamsabad",
+      "Sheikhupura",
+      "Shikar",
+      "Shorkot",
+      "Shuja",
+      "Sialkot",
+      "Sibi",
+      "Sikandarabad",
+      "Sillanwali",
+      "Skardu",
+      "Sohawa",
+      "Sukkur",
+      "Sumandari",
+      "Swabi",
+      "Swat",
+      "Swatmingora",
+      "Takhtbai",
+      "Talagang",
+      "Tandiliyawala",
+      "Tando",
+      "Tank",
+      "Tarbela",
+      "Taunsa",
+      "Taxila",
+      "Thatta",
+      "Tibba",
+      "Toba",
+      "Topi",
+      "Toru",
+      "Ubauro",
+      "Ugoke",
+      "Umer",
+      "Vehari",
+      "Wah",
+      "Wahn",
+      "Wazirabad",
+      "Yazman",
+      "Zafarwal",
+      "Zahir"
+    ]
+  },
+  "pairs": {
+    "Adam": {
+      "Revo": 4
+    },
+    "Audi": {
+      "A3": 31,
+      "A4": 60,
+      "A5": 29,
+      "A6": 42,
+      "A7": 1,
+      "A8": 1,
+      "Q2": 4,
+      "Q3": 4,
+      "Q7": 9,
+      "TT": 2
+    },
+    "Austin": {
+      "Mini": 1
+    },
+    "BAIC": {
+      "BJ40": 31,
+      "Senova": 1
+    },
+    "BMW": {
+      "1": 1,
+      "2": 1,
+      "3": 36,
+      "5": 38,
+      "6": 1,
+      "7": 32,
+      "X1": 19,
+      "X2": 2,
+      "X3": 2,
+      "X5": 8,
+      "Z3": 1,
+      "Z4": 1
+    },
+    "Bentley": {
+      "Continental": 2,
+      "Mulsanne": 1
+    },
+    "Buick": {
+      "Roadmaster": 1
+    },
+    "Cadillac": {
+      "Cts": 3,
+      "Escalade": 1
+    },
+    "Changan": {
+      "A800": 1,
+      "Alsvin": 295,
+      "CS35": 2,
+      "CX70T": 1,
+      "Chitral": 2,
+      "Gilgit": 3,
+      "Kaghan": 3,
+      "Kalash": 1,
+      "Karvaan": 286,
+      "M8": 1,
+      "M9": 7,
+      "Oshan": 56,
+      "UNI-T": 1,
+      "X5": 1
+    },
+    "Chery": {
+      "QQ": 14,
+      "Tiggo": 32
+    },
+    "Chevrolet": {
+      "Aveo": 2,
+      "Colorado": 1,
+      "Corvette": 2,
+      "Cruze": 1,
+      "Exclusive": 19,
+      "Joy": 25,
+      "Matiz": 1,
+      "Optra": 25,
+      "Spark": 8
+    },
+    "Chrysler": {
+      "300": 3
+    },
+    "Classic": {
+      "Cars": 1
+    },
+    "DFSK": {
+      "C37": 1,
+      "Glory": 171,
+      "Shahbaz": 1
+    },
+    "Daehan": {
+      "Shehzore": 7
+    },
+    "Daewoo": {
+      "Cielo": 2,
+      "Racer": 44
+    },
+    "Daihatsu": {
+      "Atrai": 5,
+      "Bego": 1,
+      "Bezza": 1,
+      "Boon": 47,
+      "Cast": 68,
+      "Charade": 18,
+      "Coo": 2,
+      "Copen": 24,
+      "Cuore": 632,
+      "Esse": 24,
+      "Feroza": 1,
+      "Hijet": 257,
+      "Mira": 720,
+      "Move": 299,
+      "Other": 1,
+      "Rocky": 21,
+      "Sirion": 1,
+      "Sonica": 4,
+      "Storia": 3,
+      "Taft": 20,
+      "Tanto": 37,
+      "Terios": 80,
+      "Thor": 7,
+      "Wake": 2,
+      "Xenia": 1
+    },
+    "Datsun": {
+      "1000": 1,
+      "Cherry": 1
+    },
+    "Dodge": {
+      "Challenger": 1,
+      "Ram": 2
+    },
+    "FAW": {
+      "Carrier": 29,
+      "Hongqi": 1,
+      "Jiaxing": 1,
+      "Sirius": 7,
+      "V2": 95,
+      "X-PV": 96
+    },
+    "Fiat": {
+      "Bravo": 1,
+      "Uno": 4
+    },
+    "Ford": {
+      "F": 27,
+      "Fiesta": 1,
+      "Mustang": 1,
+      "Other": 5,
+      "Ranger": 2,
+      "Transit": 1
+    },
+    "GMC": {
+      "Sierra": 5
+    },
+    "Haval": {
+      "H6": 14,
+      "Jolion": 12
+    },
+    "Hino": {
+      "300": 1,
+      "500": 9,
+      "Other": 3
+    },
+    "Honda": {
+      "Accord": 195,
+      "Acty": 23,
+      "Airwave": 24,
+      "BR-V": 495,
+      "Beat": 1,
+      "Brio": 1,
+      "CR-V": 15,
+      "CR-Z": 27,
+      "City": 4083,
+      "Civic": 6461,
+      "Cross": 11,
+      "Fit": 121,
+      "Freed": 72,
+      "Grace": 41,
+      "HR-V": 57,
+      "Insight": 50,
+      "Inspire": 6,
+      "Integra": 1,
+      "Jade": 9,
+      "Life": 40,
+      "Mobilio": 1,
+      "N": 273,
+      "Other": 1,
+      "S660": 3,
+      "Spike": 16,
+      "Stream": 7,
+      "Thats": 3,
+      "Today": 1,
+      "Vamos": 13,
+      "Vezel": 591,
+      "Z": 1,
+      "Zest": 13
+    },
+    "Hummer": {
+      "H2": 2
+    },
+    "Hyundai": {
+      "Accent": 1,
+      "Coupe": 1,
+      "Elantra": 126,
+      "Excel": 22,
+      "Grand": 3,
+      "H-100": 5,
+      "Ioniq": 1,
+      "Kona": 1,
+      "Other": 2,
+      "Santa": 2,
+      "Santro": 433,
+      "Shehzore": 22,
+      "Sonata": 97,
+      "Staria": 1,
+      "Terracan": 5,
+      "Tucson": 248
+    },
+    "Isuzu": {
+      "D-Max": 15,
+      "NKR": 12,
+      "Trooper": 5
+    },
+    "JAC": {
+      "T6": 2,
+      "X200": 4
+    },
+    "JMC": {
+      "New": 1,
+      "Vigus": 3
+    },
+    "JW": {
+      "Forland": 10
+    },
+    "Jaguar": {
+      "S": 1,
+      "XF": 2,
+      "Xjs": 1
+    },
+    "Jeep": {
+      "Cherokee": 5,
+      "Gladiator": 1,
+      "M": 1,
+      "Other": 1,
+      "Wrangler": 15
+    },
+    "KIA": {
+      "Cerato": 2,
+      "Classic": 47,
+      "Frontier": 1,
+      "Grand": 25,
+      "Niro": 2,
+      "Other": 1,
+      "Picanto": 334,
+      "Pride": 5,
+      "Rio": 1,
+      "Sorento": 77,
+      "Spectra": 18,
+      "Sportage": 702,
+      "Stonic": 55
+    },
+    "Land": {
+      "Rover": 24
+    },
+    "Lexus": {
+      "CT200h": 13,
+      "GS": 1,
+      "LS": 3,
+      "LX": 31,
+      "Nx": 4,
+      "RX": 24,
+      "Sc": 1
+    },
+    "MG": {
+      "3": 1,
+      "HS": 308,
+      "ZS": 36
+    },
+    "MINI": {
+      "Cooper": 6
+    },
+    "Master": {
+      "Foton": 1
+    },
+    "Mazda": {
+      "1300": 1,
+      "323": 1,
+      "626": 6,
+      "Axela": 2,
+      "Azwagon": 1,
+      "B2200": 1,
+      "Bongo": 1,
+      "Bt": 1,
+      "Carol": 37,
+      "Cx3": 6,
+      "Cx7": 1,
+      "Flair": 32,
+      "MX": 1,
+      "Other": 1,
+      "RX8": 24,
+      "Scrum": 15,
+      "Titan": 12
+    },
+    "Mercedes": {
+      "Benz": 434
+    },
+    "Mitsubishi": {
+      "Challenger": 2,
+      "EK": 36,
+      "Ek": 142,
+      "Galant": 17,
+      "Grandis": 2,
+      "I": 6,
+      "L200": 11,
+      "L300": 3,
+      "Lancer": 232,
+      "Minica": 29,
+      "Minicab": 6,
+      "Mirage": 31,
+      "Other": 1,
+      "Pajero": 286,
+      "Rvr": 10,
+      "Toppo": 5,
+      "Town": 1
+    },
+    "Nissan": {
+      "350Z": 3,
+      "370Z": 1,
+      "AD": 40,
+      "Blue": 2,
+      "Bluebird": 12,
+      "Caravan": 3,
+      "Cedric": 1,
+      "Cefiro": 7,
+      "Clipper": 125,
+      "Cube": 1,
+      "Dayz": 335,
+      "Juke": 52,
+      "Kicks": 7,
+      "Kix": 2,
+      "March": 29,
+      "Moco": 65,
+      "Navara": 12,
+      "Note": 120,
+      "Nv350": 1,
+      "Otti": 18,
+      "Patrol": 12,
+      "Pino": 10,
+      "Primera": 1,
+      "Qashqai": 3,
+      "Roox": 33,
+      "Safari": 5,
+      "Serena": 7,
+      "Skyline": 2,
+      "Sunny": 121,
+      "Tiida": 12,
+      "Wingroad": 21,
+      "X": 5
+    },
+    "Others": {
+      "Other": 3
+    },
+    "Peugeot": {
+      "2008": 46,
+      "206": 1
+    },
+    "Porsche": {
+      "Cayenne": 13,
+      "Panamera": 6
+    },
+    "Power": {
+      "Mini": 6
+    },
+    "Prince": {
+      "K01": 7,
+      "K07": 27,
+      "Pearl": 103
+    },
+    "Proton": {
+      "Gen": 5,
+      "Saga": 82,
+      "X70": 71
+    },
+    "Range": {
+      "Rover": 41
+    },
+    "Roma": {
+      "Family": 1
+    },
+    "Sogo": {
+      "Pickup": 13
+    },
+    "SsangYong": {
+      "Rexton": 4,
+      "Stavic": 9
+    },
+    "Subaru": {
+      "Dias": 1,
+      "Forester": 1,
+      "Impreza": 5,
+      "Pleo": 31,
+      "R1": 3,
+      "R2": 4,
+      "Sambar": 3,
+      "Stella": 22
+    },
+    "Suzuki": {
+      "APV": 50,
+      "Alto": 3131,
+      "Baleno": 397,
+      "Bolan": 886,
+      "Cappuccino": 1,
+      "Carry": 16,
+      "Celerio": 2,
+      "Cervo": 8,
+      "Ciaz": 35,
+      "Cultus": 3470,
+      "Every": 503,
+      "FX": 2,
+      "Hustler": 69,
+      "Ignis": 4,
+      "Jimny": 86,
+      "Kei": 23,
+      "Khyber": 437,
+      "Kizashi": 6,
+      "Liana": 342,
+      "MR": 11,
+      "Margalla": 228,
+      "Mega": 9,
+      "Mehran": 3535,
+      "Other": 1,
+      "Palette": 8,
+      "Potohar": 48,
+      "Ravi": 263,
+      "S": 2,
+      "Sj410": 1,
+      "Solio": 2,
+      "Spacia": 23,
+      "Swift": 1156,
+      "Sx4": 1,
+      "Vitara": 33,
+      "Wagon": 1827,
+      "XL7": 1,
+      "Xbee": 13
+    },
+    "Toyota": {
+      "86": 1,
+      "Allion": 27,
+      "Alphard": 10,
+      "Altezza": 1,
+      "Aqua": 431,
+      "Auris": 2,
+      "Avanza": 11,
+      "Avensis": 2,
+      "Aygo": 15,
+      "B": 2,
+      "Belta": 128,
+      "C-HR": 163,
+      "Cami": 6,
+      "Camry": 71,
+      "Celica": 3,
+      "Chaser": 1,
+      "Coaster": 6,
+      "Corolla": 9572,
+      "Corona": 22,
+      "Cressida": 5,
+      "Crown": 86,
+      "Duet": 22,
+      "Esquire": 4,
+      "Estima": 17,
+      "Fj": 6,
+      "Fortuner": 593,
+      "Harrier": 18,
+      "Hiace": 123,
+      "Hilux": 816,
+      "ISIS": 12,
+      "IST": 12,
+      "Land": 543,
+      "Lite": 1,
+      "Lucida": 4,
+      "MR2": 1,
+      "Mark": 146,
+      "Noah": 10,
+      "Other": 1,
+      "Passo": 756,
+      "Pickup": 1,
+      "Pixis": 59,
+      "Platz": 69,
+      "Porte": 3,
+      "Prado": 769,
+      "Premio": 237,
+      "Prius": 587,
+      "Probox": 39,
+      "Ractis": 5,
+      "Raize": 83,
+      "Raum": 2,
+      "Rav4": 24,
+      "Roomy": 14,
+      "Rush": 51,
+      "Sienta": 69,
+      "Sprinter": 2,
+      "Succeed": 12,
+      "Surf": 244,
+      "Tacoma": 2,
+      "Tank": 18,
+      "Town": 8,
+      "Tundra": 8,
+      "Vitz": 1493,
+      "Voxy": 19,
+      "Wish": 10,
+      "Yaris": 989,
+      "iQ": 5
+    },
+    "United": {
+      "Alpha": 8,
+      "Bravo": 38
+    },
+    "Volkswagen": {
+      "Amarok": 1,
+      "Golf": 1,
+      "Polo": 3,
+      "Up": 1
+    },
+    "Volvo": {
+      "V40": 1
+    },
+    "ZOTYE": {
+      "Z100": 3
+    }
+  },
+  "configs": {
+    "Adam": {
+      "Revo": [
+        [
+          2800,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Audi": {
+      "A3": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "A4": [
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "A5": [
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "A6": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1984,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "A7": [
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "A8": [
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Q2": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Q3": [
+        [
+          1968,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Q7": [
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "TT": [
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Austin": {
+      "Mini": [
+        [
+          1100,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "BAIC": {
+      "BJ40": [
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1981,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Senova": [
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "BMW": {
+      "1": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "2": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "3": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1900,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "5": [
+        [
+          2200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4799,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "6": [
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "7": [
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          4400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          6000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "X1": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "X2": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "X3": [
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "X5": [
+        [
+          2800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          4400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Z3": [
+        [
+          1900,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Z4": [
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Bentley": {
+      "Continental": [
+        [
+          6300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          6000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Mulsanne": [
+        [
+          6800,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Buick": {
+      "Roadmaster": [
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ]
+      ]
+    },
+    "Cadillac": {
+      "Cts": [
+        [
+          3200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          6200,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Escalade": [
+        [
+          6200,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Changan": {
+      "A800": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Alsvin": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "CS35": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "CX70T": [
+        [
+          2700,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Chitral": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Gilgit": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Kaghan": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Kalash": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Karvaan": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          999,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          999,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "M8": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "M9": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          999,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Oshan": [
+        [
+          1499,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "UNI-T": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "X5": [
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Chery": {
+      "QQ": [
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1100,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Tiggo": [
+        [
+          1598,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1498,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Chevrolet": {
+      "Aveo": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Colorado": [
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Corvette": [
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Cruze": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Exclusive": [
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Joy": [
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Matiz": [
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Optra": [
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Spark": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Chrysler": {
+      "300": [
+        [
+          2700,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Classic": {
+      "Cars": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "DFSK": {
+      "C37": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Glory": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1498,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Shahbaz": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Daehan": {
+      "Shehzore": [
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2600,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ]
+      ]
+    },
+    "Daewoo": {
+      "Cielo": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Racer": [
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Daihatsu": {
+      "Atrai": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Bego": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Bezza": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Boon": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          996,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Cast": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          658,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Charade": [
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Coo": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Copen": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Cuore": [
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          800,
+          "Hybrid",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          860,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          950,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          870,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Esse": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Feroza": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Hijet": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          600,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Mira": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          658,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          860,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          8050,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Move": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          658,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          659,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Other": [
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Rocky": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Sirion": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Sonica": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Storia": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Taft": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Tanto": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          658,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Terios": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Thor": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Wake": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Xenia": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Datsun": {
+      "1000": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Cherry": [
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Dodge": {
+      "Challenger": [
+        [
+          3600,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Ram": [
+        [
+          5700,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "FAW": {
+      "Carrier": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Hongqi": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Jiaxing": [
+        [
+          2300,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Sirius": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "V2": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "X-PV": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Fiat": {
+      "Bravo": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Uno": [
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Ford": {
+      "F": [
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          5000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          6200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3496,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Fiesta": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Mustang": [
+        [
+          4600,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Other": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4700,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Ranger": [
+        [
+          3198,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Transit": [
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ]
+      ]
+    },
+    "GMC": {
+      "Sierra": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          6200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          6600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          5300,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Haval": {
+      "H6": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Jolion": [
+        [
+          1497,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Hino": {
+      "300": [
+        [
+          3800,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "500": [
+        [
+          800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          7990,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3145,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Other": [
+        [
+          4000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          7961,
+          "Diesel",
+          "Manual"
+        ]
+      ]
+    },
+    "Honda": {
+      "Accord": [
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1900,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1900,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2304,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Acty": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Airwave": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "BR-V": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Beat": [
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Brio": [
+        [
+          1198,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "CR-V": [
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "CR-Z": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "City": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1497,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1497,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Civic": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1498,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          998,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1700,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1699,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1668,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Cross": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Fit": [
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3900,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Freed": [
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Grace": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1496,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1496,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "HR-V": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Insight": [
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Inspire": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Integra": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Jade": [
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1496,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Life": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Mobilio": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "N": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          658,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          600,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Other": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "S660": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Spike": [
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Stream": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Thats": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Today": [
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Vamos": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Vezel": [
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1496,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Z": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Zest": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Hummer": {
+      "H2": [
+        [
+          6200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          6000,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Hyundai": {
+      "Accent": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Coupe": [
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Elantra": [
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1999,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1591,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Excel": [
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Grand": [
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2359,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "H-100": [
+        [
+          2600,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Ioniq": [
+        [
+          1600,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Kona": [
+        [
+          1000,
+          "Hybrid",
+          "Manual"
+        ]
+      ],
+      "Other": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Santa": [
+        [
+          1598,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Santro": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1100,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1086,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Shehzore": [
+        [
+          2600,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Sonata": [
+        [
+          1999,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2497,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Staria": [
+        [
+          2199,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "Terracan": [
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2900,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Tucson": [
+        [
+          1999,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Isuzu": {
+      "D-Max": [
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2999,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "NKR": [
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Trooper": [
+        [
+          3000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ]
+      ]
+    },
+    "JAC": {
+      "T6": [
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "X200": [
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ]
+      ]
+    },
+    "JMC": {
+      "New": [
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Vigus": [
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ]
+      ]
+    },
+    "JW": {
+      "Forland": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2771,
+          "Diesel",
+          "Manual"
+        ]
+      ]
+    },
+    "Jaguar": {
+      "S": [
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "XF": [
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Xjs": [
+        [
+          5000,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Jeep": {
+      "Cherokee": [
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4700,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Gladiator": [
+        [
+          3604,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "M": [
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Other": [
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Wrangler": [
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          3800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "KIA": {
+      "Cerato": [
+        [
+          2200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Classic": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1323,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Hybrid",
+          "Manual"
+        ]
+      ],
+      "Frontier": [
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Grand": [
+        [
+          3470,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3342,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Niro": [
+        [
+          1580,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Other": [
+        [
+          2200,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Picanto": [
+        [
+          998,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          998,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Pride": [
+        [
+          1100,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Rio": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Sorento": [
+        [
+          3479,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2359,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3342,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Spectra": [
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Sportage": [
+        [
+          1999,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Stonic": [
+        [
+          1368,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Land": {
+      "Rover": [
+        [
+          2198,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2200,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4200,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Lexus": {
+      "CT200h": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "GS": [
+        [
+          4300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "LS": [
+        [
+          4600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "LX": [
+        [
+          5700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          5663,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4600,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "Nx": [
+        [
+          2500,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "RX": [
+        [
+          3500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          3300,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3311,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Sc": [
+        [
+          4300,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "MG": {
+      "3": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "HS": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1490,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1490,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "ZS": [
+        [
+          1490,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "MINI": {
+      "Cooper": [
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Master": {
+      "Foton": [
+        [
+          3298,
+          "Diesel",
+          "Manual"
+        ]
+      ]
+    },
+    "Mazda": {
+      "1300": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "323": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "626": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2200,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Axela": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Azwagon": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "B2200": [
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Bongo": [
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Bt": [
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Carol": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Cx3": [
+        [
+          3500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Cx7": [
+        [
+          2300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Flair": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "MX": [
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Other": [
+        [
+          3700,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "RX8": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Scrum": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Titan": [
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2600,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3300,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4100,
+          "Diesel",
+          "Manual"
+        ]
+      ]
+    },
+    "Mercedes": {
+      "Benz": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          5500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3199,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1794,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4965,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2799,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          2100,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          1496,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          6200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          5496,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          2300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1991,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          5400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2200,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          6208,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          5461,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          5000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2398,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3200,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2597,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          5438,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Mitsubishi": {
+      "Challenger": [
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "EK": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          659,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Ek": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Galant": [
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Grandis": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "I": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "L200": [
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "L300": [
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Lancer": [
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Minica": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          750,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Minicab": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Mirage": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Other": [
+        [
+          2800,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "Pajero": [
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1100,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3200,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1100,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          3800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Rvr": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Toppo": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          657,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Town": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Nissan": {
+      "350Z": [
+        [
+          3500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "370Z": [
+        [
+          3700,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "AD": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          750,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Blue": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Bluebird": [
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Caravan": [
+        [
+          2500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Cedric": [
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Cefiro": [
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Clipper": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Cube": [
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Dayz": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          659,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          659,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          660,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Juke": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Kicks": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Kix": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "March": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Moco": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Navara": [
+        [
+          3200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3150,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Note": [
+        [
+          1198,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1198,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Nv350": [
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Otti": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Patrol": [
+        [
+          4200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          5700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3954,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Pino": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Primera": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Qashqai": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Roox": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          658,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Safari": [
+        [
+          4500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4200,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "Serena": [
+        [
+          2000,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Skyline": [
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Sunny": [
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1700,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Hybrid",
+          "Manual"
+        ],
+        [
+          1100,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Tiida": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Wingroad": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "X": [
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2200,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Others": {
+      "Other": [
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Peugeot": {
+      "2008": [
+        [
+          1199,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "206": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Porsche": {
+      "Cayenne": [
+        [
+          3000,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Panamera": [
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Hybrid",
+          "Automatic"
+        ]
+      ]
+    },
+    "Power": {
+      "Mini": [
+        [
+          1100,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Prince": {
+      "K01": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "K07": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          997,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          997,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Pearl": [
+        [
+          796,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Proton": {
+      "Gen": [
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Saga": [
+        [
+          1299,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1299,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "X70": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Range": {
+      "Rover": [
+        [
+          2700,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          1997,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          5000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4999,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Hybrid",
+          "Automatic"
+        ]
+      ]
+    },
+    "Roma": {
+      "Family": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Sogo": {
+      "Pickup": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ]
+      ]
+    },
+    "SsangYong": {
+      "Rexton": [
+        [
+          2700,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Stavic": [
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ]
+      ]
+    },
+    "Subaru": {
+      "Dias": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Forester": [
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Impreza": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Pleo": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "R1": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "R2": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Sambar": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Stella": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Suzuki": {
+      "APV": [
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Alto": [
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          658,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Hybrid",
+          "Manual"
+        ],
+        [
+          699,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          880,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          658,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Baleno": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4452,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Hybrid",
+          "Manual"
+        ]
+      ],
+      "Bolan": [
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          900,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          700,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Cappuccino": [
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Carry": [
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Celerio": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Cervo": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Ciaz": [
+        [
+          1400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Cultus": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Hybrid",
+          "Manual"
+        ],
+        [
+          500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          5000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Every": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          600,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "FX": [
+        [
+          800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          6600,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Hustler": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Ignis": [
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Jimny": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          658,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Kei": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          600,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Khyber": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          6000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          900,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Kizashi": [
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Liana": [
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "MR": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Margalla": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Hybrid",
+          "Manual"
+        ]
+      ],
+      "Mega": [
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Mehran": [
+        [
+          796,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          860,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Hybrid",
+          "Manual"
+        ],
+        [
+          700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          796,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          880,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Other": [
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Palette": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Potohar": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          950,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Ravi": [
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "S": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Sj410": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Solio": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Spacia": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Swift": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1242,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1240,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1242,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1200,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Sx4": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Vitara": [
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1400,
+          "Hybrid",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Wagon": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          660,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          660,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "XL7": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Xbee": [
+        [
+          1000,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Toyota": {
+      "86": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Allion": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Alphard": [
+        [
+          2400,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Altezza": [
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Aqua": [
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1490,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Auris": [
+        [
+          1800,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Avanza": [
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Avensis": [
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Aygo": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "B": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Belta": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "C-HR": [
+        [
+          1800,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1197,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1797,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1197,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Cami": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Camry": [
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Celica": [
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Chaser": [
+        [
+          4300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Coaster": [
+        [
+          4000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          4147,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4600,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4100,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "Corolla": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1798,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1598,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1799,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1598,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1496,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1799,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          7744,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Hybrid",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1798,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1700,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          1600,
+          "Hybrid",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1798,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Corona": [
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Cressida": [
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Crown": [
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2487,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Duet": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Esquire": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Estima": [
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2400,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          2200,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2200,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2184,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "Fj": [
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "Fortuner": [
+        [
+          2700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "Harrier": [
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          3300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Hiace": [
+        [
+          2700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2900,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2700,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2600,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Hilux": [
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3956,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3956,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2700,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "ISIS": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "IST": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Land": [
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4608,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4600,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4200,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          4600,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          4200,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4164,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          4000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          4200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          3500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3378,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          4476,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3950,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4663,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3445,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4500,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          5663,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3996,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4163,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "Lite": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Lucida": [
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "MR2": [
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Mark": [
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Noah": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Other": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Passo": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          996,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1111,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Pickup": [
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Pixis": [
+        [
+          660,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Platz": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Porte": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Prado": [
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3378,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2755,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          4700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3956,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          4000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2700,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Premio": [
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Prius": [
+        [
+          1800,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1497,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Probox": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Ractis": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Raize": [
+        [
+          996,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Raum": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Rav4": [
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Roomy": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Rush": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Sienta": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Sprinter": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Succeed": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Surf": [
+        [
+          4000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3378,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          2700,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          3100,
+          "Diesel",
+          "Automatic"
+        ],
+        [
+          3000,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2400,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          3000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          2400,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Manual"
+        ],
+        [
+          2800,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "Tacoma": [
+        [
+          3500,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Tank": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2200,
+          "Diesel",
+          "Manual"
+        ]
+      ],
+      "Town": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2200,
+          "Diesel",
+          "Automatic"
+        ]
+      ],
+      "Tundra": [
+        [
+          5663,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          5700,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          3500,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Vitz": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          996,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Hybrid",
+          "Automatic"
+        ]
+      ],
+      "Voxy": [
+        [
+          1800,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Wish": [
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1800,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          2000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Yaris": [
+        [
+          1300,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          996,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1490,
+          "Hybrid",
+          "Automatic"
+        ],
+        [
+          1500,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1600,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "iQ": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "United": {
+      "Alpha": [
+        [
+          993,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ],
+      "Bravo": [
+        [
+          796,
+          "Petrol",
+          "Manual"
+        ],
+        [
+          800,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    },
+    "Volkswagen": {
+      "Amarok": [
+        [
+          3400,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Golf": [
+        [
+          1300,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Polo": [
+        [
+          1000,
+          "Petrol",
+          "Automatic"
+        ],
+        [
+          1200,
+          "Petrol",
+          "Automatic"
+        ]
+      ],
+      "Up": [
+        [
+          999,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "Volvo": {
+      "V40": [
+        [
+          2500,
+          "Petrol",
+          "Automatic"
+        ]
+      ]
+    },
+    "ZOTYE": {
+      "Z100": [
+        [
+          1000,
+          "Petrol",
+          "Manual"
+        ]
+      ]
+    }
+  },
+  "ranges": {
+    "year": [
+      1990,
+      2022
+    ],
+    "engine": [
+      500,
+      8050
+    ],
+    "mileage": [
+      1,
+      1000000
+    ]
+  }
+}
