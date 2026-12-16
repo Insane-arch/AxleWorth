@@ -24,10 +24,10 @@ Sections 01–03 introduce the problem and goals. Each row below explains the ex
 |19|Plot scores, predictions and residuals. Inspect errors by subgroup and the largest misses.|
 |20|Compute permutation importance, raw weights and signed contributions. Add the first baseline and effects to reconstruct a prediction.|
 |21|Export and reload only this run’s model. Check the full test batch within one paisa.|
-|22|Define validation and HTTP functions. Read optional Colab Secrets or local environment settings without printing secrets.|
-|23|Compare the confirmed manual fixture with an incomplete example. With a key, review the live extracted row before enabling its confirmation flag.|
+|22|Define validation and HTTP functions. Verify the masked password prompt and supply an optional runtime credential.|
+|23|Merge the two live messages and verify the eight reviewed fields before pricing. Offline mode uses a labelled fixture.|
 |24|Build and freeze the cases, join prices locally by ad ID and compare valid assisted estimates against direct estimates on the same rows.|
-|25|Check the archive, download it in Colab and optionally copy to a unique Drive folder with a digest check.|
+|25|Record the runtime and demonstration, then checksum the exported ZIP.|
 |26|Review overfitting gaps, top shuffled feature, final metrics and limitations.|
 
 ## train.py
@@ -103,7 +103,7 @@ tests/browser_demo.py is an optional Edge integration test using Playwright and 
 
 ## VS Code hosted verification differences
 
-The table above describes the Windows baseline. The working copy adds one diagnostic cell to section 04 and separates review from confirmation in section 23. Its 25 code cells initially have no outputs. The first cell reads an allowlist of indicator names, OS and resource details without printing environment values. The second installs pinned packages. Section 05 copies the extension upload. Section 06 checks data integrity before training. Section 13 hashes ordered ad IDs for the two partitions and three validation folds. Section 21 records actual predictions for the first 40 sampled explanation rows. Section 22 uses masked kernel input only after a harmless test. Section 23 merges supplied fields, preserving prior answers and missing slots. Confirmation is an explicit gate. Section 24 checks the fixed case set and avoids rebilling a completed run. Section 25 records execution.json inside the checked ZIP. The extension transfers it.
+Compared with the preserved Windows notebook, the hosted run adds one diagnostic cell to section 04 and separates review from confirmation in section 23. It began with 25 cleared code cells. The first cell reads an allowlist of indicator names, OS and resource details without printing environment values. The second installs pinned packages. Section 05 copies the extension upload. Section 06 checks data integrity before training. Section 13 hashes ordered ad IDs for the two partitions and three validation folds. Section 21 records actual predictions for the first 40 sampled explanation rows. Section 22 uses masked kernel input only after a harmless test. Section 23 merges supplied fields, preserving prior answers and missing slots. Confirmation is an explicit gate. Section 24 checks the fixed case set and avoids rebilling a completed run. Section 25 records execution.json inside the checked ZIP. The transfer used VS Code notebook output and a local SHA-256 check.
 
 compare_colab.py uses pathlib and zipfile to read the downloaded study without extracting executable files. membership hashes ordered listing IDs. compare recreates the Windows split without fitting, predicts with the reviewed local model and compares the saved remote predictions. It checks the selected estimator against fold averages and examines score differences using relative tolerance 1e-6. SHAP sums must match their predictions within PKR 0.01. It writes comparison.json and flags any failed check. Inspect the actual kernel evidence separately.
 

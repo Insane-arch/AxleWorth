@@ -31,7 +31,7 @@ Obtain the original v02 file from [Talha Barkaat Ahmad, Pakistan Used Car Prices
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-The notebook is the primary academic deliverable. Training executes [AxleWorth.ipynb](AxleWorth.ipynb) in an isolated notebook-runs directory. The reviewed deployment pipeline stays intact. The notebook uses an optional environment key locally. The separate evaluate.py command reads environment variables or the private Streamlit TOML and sends frozen cases when configured. It uses quota. Tests use mock HTTP and the local data and exports.
+The notebook is the primary academic deliverable. [AxleWorth.ipynb](AxleWorth.ipynb) contains the hosted run. Local training executes [AxleWorth-Windows.ipynb](AxleWorth-Windows.ipynb) and saves the rerun under notebook-runs. The reviewed deployment pipeline stays intact. The Windows notebook accepts an optional environment key. The separate evaluate.py command reads environment variables or the private Streamlit TOML and sends frozen cases when configured. It uses quota. Tests use mock HTTP and the local data and exports.
 
 ## Study results and app
 
@@ -43,7 +43,7 @@ The [original WebGL concept](assets/3d/LICENSES.md) uses local Three.js. Drag ho
 
 ## Academic and release guides
 
-- [VS Code hosted Colab CPU instructions](docs/COLAB_GUIDE.md) cover the separate results/colab/AxleWorth.ipynb working copy, extension transfers, masked input checks and evidence review. The root notebook retains the Windows outputs pending remote verification. No local project modules are needed.
+- [VS Code hosted Colab CPU instructions](docs/COLAB_GUIDE.md) cover the separate results/colab/AxleWorth.ipynb working copy, extension transfers, masked input checks and evidence review. See [cross-platform results](docs/FINAL_VERIFICATION.md) for the measured differences. No local project modules are needed.
 - [Walkthrough](docs/CODE_WALKTHROUGH.md), [viva](docs/VIVA.md) and [report notes](docs/REPORT_NOTES.md) explain the methodology.
 - [Deployment](docs/DEPLOYMENT_GUIDE.md) covers private configuration and Cloud setup. Use app.py and Python 3.13 after approval. There is no verified public URL.
 - [Verification](docs/FINAL_VERIFICATION.md) distinguishes executed checks from pending external steps.

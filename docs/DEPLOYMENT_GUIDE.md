@@ -33,7 +33,7 @@ Create an empty **private** GitHub repository named AxleWorth after approval. Le
 
 ```powershell
 git status --short
-git add .gitattributes .gitignore .streamlit/config.toml .streamlit/secrets.toml.example README.md AxleWorth.ipynb compare_colab.py app.py train.py predictor.py evaluate.py charts.py llm_backend.py requirements.txt requirements-dev.txt assets docs models results tests
+git add .gitattributes .gitignore .streamlit/config.toml .streamlit/secrets.toml.example README.md AxleWorth.ipynb AxleWorth-Windows.ipynb compare_colab.py app.py train.py predictor.py evaluate.py charts.py llm_backend.py requirements.txt requirements-dev.txt assets docs models results tests
 git diff --cached --stat
 git diff --cached --check
 git check-ignore .streamlit/secrets.toml .env data/pakwheels_used_car_data_v02.csv

@@ -53,8 +53,8 @@ Use the seven figures under results/figures and the executed notebook. Direct pr
 5. Use importance.png to compare the effect of shuffling a feature, mean absolute SHAP and signed local effects.
 6. Demonstrate a partial description, follow-up, explicit confirmation and historical valuation. Show the 3D camera controls separately from model inputs.
 7. Report 24/24 reconstructions, 0/16 invented missing slots, 21/31 retries and the same PKR 308,520 matched MAE. Explain selection bias in the small language sample.
-8. Close with reproducibility, source attribution, AI assistance and limitations. Add Colab and hosted evidence only once those checks exist.
+8. Close with reproducibility, source attribution, AI assistance and limitations. Include the Colab comparison and reserve public app claims for a verified deployment.
 
 ## Cross-platform evidence
 
-Keep a separate hosted column pending actual execution through the official VS Code extension. Cite the kernel screenshot, runtime specifications, split hashes, paired estimates, SHAP residual and downloaded ZIP checksum. Do not label Windows timings or language responses as hosted evidence.
+See [the hosted comparison](FINAL_VERIFICATION.md) for the three models, runtime, split verification, paired estimates and archive checksum. Keep the two language evaluations separate. The Linear Regression difference exceeds the strict score threshold. The selected forest agrees on all 40 sampled predictions within one paisa.

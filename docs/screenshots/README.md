@@ -1,10 +1,10 @@
 # Evidence checklist
 
-Use Win+Shift+S and save just the relevant VS Code region here. Exclude account menus, authentication prompts, tokens, private paths outside the project and secret files. The names below are targets. Only files present on disk have been captured.
+The hosted captures show the VS Code notebook. Captures 01 and 15 include the connected CPU resources after execution. Screenshots 06–08 each show the same three-model results table. Long lines are horizontally clipped in VS Code. Use the saved notebook and [verification record](../FINAL_VERIFICATION.md) for full digests.
 
 |Filename|Capture point|
 |---|---|
-|01-colab-kernel.png|Connected Colab CPU kernel label and Resources before running|
+|01-colab-kernel.png|Connected Colab CPU kernel label and Resources after execution|
 |02-runtime.png|Section 04 first cell with diagnostic output|
 |03-dataset.png|Section 06 shape, schema and checksum|
 |04-eda.png|Section 10 labelled plots|
@@ -22,5 +22,3 @@ Use Win+Shift+S and save just the relevant VS Code region here. Exclude account 
 |16-streamlit-dashboard.png|Local browser test before orbit|
 |17-vehicle-orbit.png|Local browser test after drag|
 |18-pytest.png|VS Code terminal after running .\.venv\Scripts\python.exe -m pytest -q, with command and final summary visible|
-
-If the live API is unavailable, label any manual demonstration accordingly and leave live-only evidence pending.

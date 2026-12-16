@@ -26,6 +26,8 @@ The first 24 prompts come from supported held-out profiles with round mileage an
 
 These rates describe this small benchmark. They do not establish perfect extraction on unseen free-form language. The full regression test set has 14,339 rows with different coverage and difficulty. Its MAE is PKR 387,578. A separate two-message browser exercise confirmed the interactive follow-up path. During development one shorthand mileage phrase was missed before a prompt clarification. Development examples are excluded from the 34 scored cases.
 
-## Remote evidence boundary
+## Independent hosted run
 
-The 192/192 field result applies only to the 24 complete templated Windows cases. No separate hosted score is implied. For the VS Code run inspect execution.json and the live or offline file inside the downloaded ZIP. Never combine requests across these runs.
+Colab submitted 31 prompts to openai/gpt-oss-20b. All produced a valid final response. Cases 29–31 stopped locally. Of the 31 submitted prompts, 21 needed retries and mean elapsed time was 6.06 seconds. All 34 final outcomes matched the expected behavior. The hosted run independently recovered 192/192 fields on 24 complete records, handled 4/4 partial records without inventing any of 16 absent values and rejected 3/3 unsupported records. Matched direct and assisted MAE were both PKR 308,520.09.
+
+The fixture contents match Windows after normalizing line endings. The LF digest is 1ffefed12a40fcde54bdd2689eb7cf9238081853d6018dd4eeb7c8c4bd11b2d8. The two runs use the same examples and cannot be pooled as independent test samples. See the [comparison](../results/colab/comparison.json) and results/live/evaluation.json inside the Colab ZIP.
