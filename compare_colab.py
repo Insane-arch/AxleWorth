@@ -66,7 +66,18 @@ def compare():
         live="evaluation" if evidence["language_status"]=="executed" else "offline"
         language=json.loads(z.read(f"results/live/{live}.json"))
         checks["language_artifact"]=language["model_sha256"]==exported["sha256"] and language["cases"]==len(cases)
+        windows=json.loads(Path("results/live/summary.json").read_text())
+        rows=language["results"]
+        checks["live_suite"]=(language["status"]=="executed"
+                              and language["provider_model"]==windows["provider_model"]
+                              and [(r["case"],r["kind"]) for r in rows]==
+                              [(i,c["kind"]) for i,c in enumerate(cases,1)])
+        keys=("groups","complete_predictions","exact_rate","requests","retry_rate",
+              "failure_rate","hallucinated_fields","mean_absolute_error","mean_direct_error")
+        comparison={key:{"windows":windows[key],"colab":language.get(key)} for key in keys}
         report=dict(archive_sha256=digest(archive),checks=checks,remote_minus_windows=delta.to_dict("index"),
+                    validation_MAE_by_fold=(cv.MAE-local_cv.MAE).unstack().to_dict("index"),
+                    live_comparison=comparison, max_shap_error=evidence["max_shap_error"],
                     max_prediction_difference=float(np.max(abs(other-prices))),
                     demonstration_PKR=evidence["demo_price"],language=language["status"],
                     windows_versions=meta["environment"],remote_versions=metric("environment.json"))

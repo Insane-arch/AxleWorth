@@ -1,0 +1,186 @@
+{
+  "archive_sha256": "e7b8554a9db4f618e51b10dfc9f0b7181dc28b89add5c554541a2afce16b82c5",
+  "checks": {
+    "runtime_indicators": true,
+    "dataset": true,
+    "cleaning": true,
+    "counts": true,
+    "groups": true,
+    "schema": true,
+    "bundle": true,
+    "cases": true,
+    "folds": true,
+    "selection": true,
+    "scores": false,
+    "predictions": true,
+    "SHAP": true,
+    "language_artifact": true,
+    "live_suite": true
+  },
+  "remote_minus_windows": {
+    "Linear": {
+      "MAE": -33.92615591362119,
+      "MSE": -427382122.95410156,
+      "RMSE": -75.27850715117529,
+      "R2": 1.824955759388569e-05,
+      "MAPE_pct": -0.000710234012366584,
+      "validation_MAE": 21.530983295757324
+    },
+    "Forest": {
+      "MAE": 5.820766091346741e-11,
+      "MSE": 0.0,
+      "RMSE": 0.0,
+      "R2": 0.0,
+      "MAPE_pct": 0.0,
+      "validation_MAE": 0.0
+    },
+    "CatBoost": {
+      "MAE": 0.0,
+      "MSE": 0.0,
+      "RMSE": 0.0,
+      "R2": 0.0,
+      "MAPE_pct": 0.0,
+      "validation_MAE": 0.0
+    }
+  },
+  "validation_MAE_by_fold": {
+    "CatBoost": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0
+    },
+    "CatBoost with extras": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0
+    },
+    "Forest": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0
+    },
+    "Linear": {
+      "1": 32.137448522029445,
+      "2": 46.504195778630674,
+      "3": -14.048694413388148
+    }
+  },
+  "live_comparison": {
+    "groups": {
+      "windows": {
+        "complete": {
+          "passed": 24,
+          "total": 24
+        },
+        "missing": {
+          "passed": 4,
+          "total": 4
+        },
+        "conflict": {
+          "passed": 1,
+          "total": 1
+        },
+        "ambiguous": {
+          "passed": 1,
+          "total": 1
+        },
+        "injection": {
+          "passed": 1,
+          "total": 1
+        },
+        "unsupported": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "colab": {
+        "complete": {
+          "passed": 24,
+          "total": 24
+        },
+        "missing": {
+          "passed": 4,
+          "total": 4
+        },
+        "conflict": {
+          "passed": 1,
+          "total": 1
+        },
+        "ambiguous": {
+          "passed": 1,
+          "total": 1
+        },
+        "injection": {
+          "passed": 1,
+          "total": 1
+        },
+        "unsupported": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    },
+    "complete_predictions": {
+      "windows": 24,
+      "colab": 24
+    },
+    "exact_rate": {
+      "windows": 1,
+      "colab": 1
+    },
+    "requests": {
+      "windows": 31,
+      "colab": 31
+    },
+    "retry_rate": {
+      "windows": 0.6774193548387096,
+      "colab": 0.6774193548387096
+    },
+    "failure_rate": {
+      "windows": 0,
+      "colab": 0
+    },
+    "hallucinated_fields": {
+      "windows": 0,
+      "colab": 0
+    },
+    "mean_absolute_error": {
+      "windows": 308520.09164443857,
+      "colab": 308520.09164443845
+    },
+    "mean_direct_error": {
+      "windows": 308520.09164443857,
+      "colab": 308520.09164443845
+    }
+  },
+  "max_shap_error": 9.685754776000977e-08,
+  "max_prediction_difference": 1.862645149230957e-09,
+  "demonstration_PKR": 5144340.9696208015,
+  "language": "executed",
+  "windows_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "catboost": "1.2.10",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "requests": "2.34.2",
+    "python": "3.13.17"
+  },
+  "remote_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "catboost": "1.2.10",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "shap": "0.54.1",
+    "requests": "2.34.2",
+    "platform": "Linux",
+    "python": "3.13.18"
+  }
+}

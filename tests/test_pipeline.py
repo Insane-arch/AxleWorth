@@ -107,9 +107,10 @@ def test_evaluation_denominators(schema, tmp_path, monkeypatch):
     assert report["MAE_delta"]==pytest.approx(0,abs=.01)
 
 
-def test_notebook_portable():
+@pytest.mark.parametrize("name", ["AxleWorth-Windows.ipynb", "AxleWorth.ipynb"])
+def test_notebook_portable(name):
     import ast
-    cells=json.loads(t.Path("AxleWorth.ipynb").read_text(encoding="utf8"))["cells"]
+    cells=json.loads(t.Path(name).read_text(encoding="utf8"))["cells"]
     source="\n".join("".join(c["source"]) for c in cells if c["cell_type"]=="code")
     local={"train","charts","evaluate","llm_backend","predictor","streamlit"}
     for node in ast.walk(ast.parse(source)):
@@ -117,8 +118,14 @@ def test_notebook_portable():
             assert node.module not in local
         if isinstance(node,ast.Import):
             assert all(alias.name not in local for alias in node.names)
-    for feature in ("files.upload()", "kagglehub.dataset_download","drive.mount","userdata.get",
-                    "AxleWorth-Colab-Results.zip","model.fit(","GroupShuffleSplit","tempfile.mkdtemp"):
+    if name=="AxleWorth-Windows.ipynb":
+        platform=("files.upload()", "kagglehub.dataset_download","drive.mount","userdata.get")
+    else:
+        platform=("colab_markers","kernel.getpass","fixture_hash","execution.json")
+        code=[c for c in cells if c["cell_type"]=="code"]
+        assert [c["execution_count"] for c in code]==list(range(1,26))
+        assert not any(o["output_type"]=="error" for c in code for o in c["outputs"])
+    for feature in (*platform,"AxleWorth-Colab-Results.zip","model.fit(","GroupShuffleSplit","tempfile.mkdtemp"):
         assert feature in source
     assert "secrets.toml" not in source and "D:\\" not in source
 

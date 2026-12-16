@@ -208,8 +208,8 @@ def export(model, winner, train, test):
 if __name__ == "__main__":
     import nbformat
     from nbclient import NotebookClient
-    path = Path("AxleWorth.ipynb")
+    path = Path("AxleWorth-Windows.ipynb")
     notebook = nbformat.read(path, as_version=4)
     NotebookClient(notebook, timeout=1200, kernel_name="python3").execute()
-    nbformat.write(notebook, path)
+    nbformat.write(notebook, Path("notebook-runs") / path.name)
 
