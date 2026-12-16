@@ -17,6 +17,10 @@ The public app runs on Streamlit Community Cloud with Python 3.13.18. See [the p
 2. Add **automatic petrol 1600cc, 85 hazar chali hai aur Lahore mein hai**. Review the engine displacement, transmission, fuel, mileage (85,000 km) and listing city.
 3. Confirm all eight fields and calculate. The reviewed model estimates **PKR 5,144,340.97** for this example. Editing a field clears the result.
 
+**Changing vehicles.** A complete description replaces the record. Choose **New valuation** before starting a different car with partial details. A follow-up can fill missing fields. If it conflicts, review the proposed values and choose **Apply corrections**, **Use as new vehicle** or **Discard message**. Changes clear the previous price and require fresh confirmation.
+
+For example, “Mere paas Toyota Corolla 2018 hai, automatic petrol, 1800cc, 15 hazar km chali hai, Lahore mein.” sets the engine to 1,800 cc and the mileage to 15,000 km, even after a previous estimate.
+
 Drag the procedural Three.js sedan or use the arrow keys. Zoom with + and − and reset with Home. A static illustration replaces the viewer when WebGL is unavailable. Analytics compares the models, Market charts the source listings, and System explains the pipeline.
 
 <details>

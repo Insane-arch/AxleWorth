@@ -65,11 +65,43 @@ def dial(name, value, subtitle):
 def changed():
     state.confirm = False
     state.pop("result",None)
+    if state.pop("pending",None):
+        state.pop("last_extraction",None)
 
 
 def reset():
-    for field in FIELDS+["description","result","confirm","notice","last_extraction"]:
-        state.pop(field,None)
+    changed()
+    for field in FIELDS+["description"]:
+        state[field] = ""
+    state.pop("last_extraction",None)
+
+
+def resolve_changes(replace):
+    updates = state.pop("pending")
+    changed()
+    if replace:
+        for field in FIELDS:
+            state[field] = ""
+    state.update(updates)
+
+
+def update_record(values, schema):
+    updates = {f:str(v) for f,v in values.items() if v is not None}
+    if not updates:
+        raise ValueError("No specifications recognized. Edit the description or enter details manually.")
+    if len(updates) == len(FIELDS):
+        state.update(updates)
+        st.success("New description applied. Review all eight specifications.")
+        return
+    current = validate(state,schema)[0]
+    incoming = validate(updates,schema)[0]
+    if any(state.get(f) and current.get(f,state[f]) != incoming.get(f,v)
+           for f,v in updates.items()):
+        # Hold the whole message so a new model can't be paired with the old make.
+        state.pending = updates
+    else:
+        state.update(updates)
+        st.success("Added the stated specifications. Check the record and fill any gaps.")
 
 
 @st.cache_resource
@@ -148,25 +180,27 @@ def valuation():
         st.caption("Groq is offline. Enter your details manually below.")
     else:
         st.caption("Extract sends this description to Groq. Leave out personal information.")
-    if st.button("Extract Specifications", disabled=not key or not state.description.strip()):
+    st.caption("A complete description replaces all eight fields. Partial messages add details. "
+               "For a different car with missing details, start a new valuation first.")
+    actions = st.columns([2,1])
+    actions[1].button("New valuation", on_click=reset)
+    if actions[0].button("Extract Specifications", disabled=not key or not state.description.strip() or "pending" in state):
         changed()
         try:
             with st.spinner("Reading specifications…"):
                 values = assisted_entry(state.description,key,model_id)
-            conflicts = []
-            for field,v in values.items():
-                if v is None:
-                    continue
-                if state.get(field) and state[field].casefold() != str(v).casefold():
-                    conflicts.append(labels[field])
-                else:
-                    state[field] = str(v)
-            if conflicts:
-                st.warning("Kept earlier entries. Review and edit manually · " + ", ".join(conflicts))
-            else:
-                st.success("Updated stated fields. Check existing values and fill any gaps.")
+            update_record(values,schema)
         except ValueError as error:
             st.warning(str(error))
+    if "pending" in state:
+        st.warning("This message conflicts with the current vehicle. Review the proposed changes before continuing.")
+        for field,value in state.pending.items():
+            if state.get(field) != value:
+                st.text(f"{labels[field]}   {state.get(field) or '—'} → {value}")
+        apply,new,discard = st.columns(3)
+        apply.button("Apply corrections",on_click=resolve_changes,args=(False,))
+        new.button("Use as new vehicle",on_click=resolve_changes,args=(True,))
+        discard.button("Discard message",on_click=changed)
     st.divider()
     form,overview = st.columns([2,1])
     with form:
@@ -180,7 +214,6 @@ def valuation():
                 st.write(", ".join(schema["pairs"][make]))
             for f in ["transmission","fuel","city"]:
                 st.write(labels[f]+" · "+", ".join(schema["categories"][f]))
-        st.button("Start over", on_click=reset)
     valid,issues = validate(state,schema)
     with overview:
         dial("instrument",f"{len(valid)}/8","VALID FIELDS")
@@ -190,7 +223,7 @@ def valuation():
                 st.caption(questions[f])
             else:
                 st.warning(labels[f]+" · "+issue)
-    if issues:
+    if issues or "pending" in state:
         st.button("Calculate valuation",disabled=True)
         return
     x=frame(valid,schema)

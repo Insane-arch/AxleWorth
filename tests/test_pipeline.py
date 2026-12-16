@@ -203,7 +203,7 @@ def test_public_extraction_limits():
         at.button[0].click().run()
         assert "Already extracted" in at.warning[0].value
         at.session_state.extractions=10
-        next(b for b in at.button if b.label=="Start over").click().run()
+        next(b for b in at.button if b.label=="New valuation").click().run()
         at.text_area[0].input("Toyota Corolla").run()
         at.button[0].click().run()
         assert "Session limit" in at.warning[0].value
@@ -219,7 +219,54 @@ def test_conflicting_followup():
         at.text_area[0].input("2019").run()
         at.button[0].click().run()
         assert at.text_input(key="year").value=="2018"
-        assert "Kept earlier" in at.warning[0].value
+        assert "conflicts" in at.warning[0].value
+        next(b for b in at.button if b.label=="Discard message").click().run()
+        assert at.text_input(key="year").value=="2018" and "pending" not in at.session_state
+
+
+def test_repeated_descriptions_and_corrections():
+    import streamlit as st
+    st.cache_resource.clear()
+    roman = "Mere paas Toyota Corolla 2018 hai, automatic petrol, 1800cc, 15 hazar km chali hai, Lahore mein."
+    civic = "Honda Civic 2019, automatic petrol, 1500cc, 42 hazar km, Karachi."
+    replies = [REPLY, dict(REPLY,engine="1800cc",mileage="15 hazar km"),
+               dict(REPLY,make="Honda",model="Civic",year="2019",engine="1500cc",mileage="42 hazar km",city="Karachi"),
+               dict(dict.fromkeys(FIELDS),mileage="20 hazaar km"),
+               dict(dict.fromkeys(FIELDS),make="Toyota",model="Corolla")]
+    def click(label):
+        next(b for b in at.button if b.label==label).click().run()
+        assert not at.exception
+
+    def submit(text):
+        at.text_area[0].input(text).run()
+        click("Extract Specifications")
+        assert "result" not in at.session_state and at.button[-1].disabled
+
+    with patch("llm_backend.settings",return_value=("mock","mock")), patch("requests.post",side_effect=[response(content=r) for r in replies]):
+        at=start()
+        submit(TEXT)
+        calculate(at)
+        submit(roman)
+        assert at.text_input(key="mileage").value=="15000"
+        assert at.text_input(key="engine").value=="1800"
+        assert not at.checkbox(key="confirm").value
+        calculate(at)
+        submit(civic)
+        assert [at.text_input(key=f).value for f in FIELDS]==["Honda","Civic","2019","1500","automatic","petrol","42000","Karachi"]
+        calculate(at)
+        submit("Correction, 20 hazaar km")
+        assert at.text_input(key="mileage").value=="42000" and not at.checkbox
+        click("Apply corrections")
+        assert at.text_input(key="mileage").value=="20000"
+        assert at.text_input(key="model").value=="Civic"
+        calculate(at)
+        submit("Toyota Corolla")
+        click("Use as new vehicle")
+        assert at.text_input(key="make").value=="Toyota"
+        assert all(not at.text_input(key=f).value for f in FIELDS[2:])
+        click("New valuation")
+        assert not at.text_area[0].value and all(not w.value for w in at.text_input)
+        assert "last_extraction" not in at.session_state and at.session_state.extractions==5
 
 
 def test_schema_corruption(tmp_path,monkeypatch):
