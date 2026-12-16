@@ -9,8 +9,12 @@ footer{display:flex;justify-content:center;gap:6px;align-items:center}
 button{background:#141518;color:inherit;border:1px solid #45474a;border-radius:4px;min-width:40px;height:40px;font:16px system-ui}
 button:last-child{font-size:13px;padding:0 14px}button:hover,button:focus-visible{border-color:#d7d5d0;cursor:pointer}
 p{text-align:center;color:#bdb9b1;margin:7px 0}
+nav{display:flex;justify-content:center;gap:10px;margin:3px 0 5px}
+select{background:#141518;color:#d7d5d0;border:1px solid #505152;border-radius:6px;padding:7px;font:13px system-ui}
+@media(max-width:330px){footer{gap:3px}button{min-width:34px}}
 </style>
 <main><img src="FALLBACK" alt="Illustrative graphite sedan"><canvas hidden tabindex="0" aria-label="3D sedan. Drag horizontally or use arrow keys to rotate. Plus and minus zoom. Home resets."></canvas></main>
+<nav hidden><select aria-label="Illustrative body"><option>Sedan</option><option>SUV</option><option>Hatchback</option></select><select aria-label="Paint finish"><option value="#54585e">Graphite</option><option value="#d7d5d0">Pearl silver</option><option value="#732e35">Garnet</option><option value="#26445e">Ocean blue</option></select></nav>
 <footer hidden><button aria-label="Rotate left">‹</button><button aria-label="Rotate right">›</button><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button>Reset</button></footer>
 <p>Illustrative concept · static view</p>
 <script>LIBRARY</script>
@@ -18,6 +22,7 @@ p{text-align:center;color:#bdb9b1;margin:7px 0}
 const canvas=document.querySelector('canvas'), still=document.querySelector('img')
 const toolbar=document.querySelector('footer'), caption=document.querySelector('p')
 function fallback(){
+  document.querySelector('nav').hidden=true
   still.hidden=false
   canvas.hidden=toolbar.hidden=true
   caption.textContent='Illustrative concept · static view'
@@ -61,6 +66,12 @@ try {
     geo.computeVertexNormals()
     mesh(geo,finish)
   }
+  const [style,finish]=document.querySelectorAll('select')
+  function build(){
+  for(const m of [...scene.children])if(m.isMesh && m.material!==shadow){
+    scene.remove(m);m.geometry.dispose()
+  }
+  const suv=style.value==='SUV', hatch=style.value==='Hatchback'
   const profile=[[-2.43,.91,.68],[-2.32,1.01,.87],[-1.65,1.06,.97],[-.45,1.02,.94],[.8,1,.93],[1.53,.98,.97],[2.2,.85,.89],[2.45,.74,.7]]
   function sample(x,k){
     let i=1
@@ -80,7 +91,9 @@ try {
   skin(body,paint)
   box(trim,0,.33,0,4.68,.29,1.41)
   // Roof, front windscreen, rear screen and continuous window surrounds.
-  const roof=[[-1.81,1.05,.82],[-1.18,1.37,.72],[-.9,1.46,.68],[-.55,1.5,.665],[.22,1.48,.67],[.46,1.41,.69],[1.17,1,.82]]
+  const roof=suv ? [[-2.37,.99,.81],[-2.23,1.53,.79],[-2.06,1.79,.76],[-1,1.83,.75],[.22,1.81,.74],[.46,1.74,.75],[1.17,1,.82]]
+    : hatch ? [[-2.35,.98,.82],[-2.03,1.46,.73],[-1.86,1.57,.7],[-.65,1.64,.68],[.18,1.6,.69],[.46,1.5,.7],[1.17,1,.82]]
+    : [[-1.81,1.05,.82],[-1.18,1.37,.72],[-.9,1.46,.68],[-.55,1.5,.665],[.22,1.48,.67],[.46,1.41,.69],[1.17,1,.82]]
   const sections=roof.map(([x,y,z])=>[[x,y,-z],[x,y+.05,-z*.68],[x,y+.065,0],[x,y+.05,z*.68],[x,y,z]])
   skin(sections.slice(0,3),glass)
   skin(sections.slice(2,6),paint)
@@ -90,9 +103,14 @@ try {
     skin(top.map(([x,y,z])=>[[x,y,z],[x,sample(x,1)-.025,.89*s]]),glass)
     line(paint,.037,top)
     line(silver,.009,[[-1.8,1.04,.89*s],[-.4,1,.89*s],[1.17,.98,.89*s]])
-    line(trim,.042,[[-.34,1.5,.67*s],[-.27,1,.89*s]])
-    line(paint,.075,[[-1.75,1.07,.835*s],[-1.14,1.37,.72*s]])
-    line(paint,.028,[[.43,1.42,.69*s],[1.14,1,.82*s]])
+    line(trim,.042,[[-.34,roof[3][1],roof[3][2]*s],[-.27,1,.89*s]])
+    line(paint,.07,top.slice(0,3))
+    line(paint,.028,top.slice(5))
+    if(suv||hatch)line(trim,.043,[[-1.54,roof[2][1],roof[2][2]*s],[-1.35,1,.89*s]])
+    if(suv){
+      line(silver,.024,[[-2,1.84,.58*s],[-1.7,1.94,.58*s],[-.15,1.95,.58*s],[.22,1.87,.58*s]])
+      box(trim,0,.23,.965*s,2.2,.12,.11)
+    }
     for(const x of [-1.03,-.24,.99]){
       const z=sample(x,2)*s
       line(trim,.006,[[x,.98,z*.96],[x+.01,.84,z*1.015],[x-.03,.51,z],[x-.07,.24,z*.986]])
@@ -115,6 +133,7 @@ try {
       mesh(new T.TorusGeometry(.344,.066,18,60),rubber,x,y,z+s*.073)
       disc(.302,.016,.122,trim)
       disc(.247,.016,.134,brake)
+      box(red,x+.21,y,z+s*.144,.061,.15,.018)
       disc(.193,.012,.145,trim)
       mesh(new T.TorusGeometry(.295,.013,10,64),silver,x,y,z+s*.149)
       for(let i=0;i<10;i++){
@@ -135,6 +154,10 @@ try {
   box(trim,2.504,.46,0,.02,.16,.61)
   box(silver,2.518,.46,0,.01,.025,.2)
   box(trim,-2.45,.295,0,.048,.14,1.24)
+  if(hatch)for(const m of scene.children)if(m.isMesh && m.material!==shadow){
+    m.position.x*=.86;m.scale.x*=.86
+  }
+  }
   // A locally painted studio environment reflects across the metallic surfaces.
   const env=document.createElement('canvas')
   env.width=512; env.height=256
@@ -156,7 +179,12 @@ try {
   const ink=shade.getContext('2d'),fade=ink.createRadialGradient(64,64,14,64,64,64)
   fade.addColorStop(0,'black');fade.addColorStop(.61,'#000e');fade.addColorStop(1,'#0000')
   ink.fillStyle=fade;ink.fillRect(0,0,128,128)
-  mesh(new T.PlaneGeometry(7,3.7),new T.MeshBasicMaterial({map:new T.CanvasTexture(shade),transparent:true}),0,0,0).rotation.x=-pi/2
+  const shadow=new T.MeshBasicMaterial({map:new T.CanvasTexture(shade),transparent:true})
+  mesh(new T.PlaneGeometry(7,3.7),shadow,0,0,0).rotation.x=-pi/2
+  style.parentNode.hidden=false
+  build()
+  style.onchange=()=>{build();move('Home')}
+  finish.onchange=()=>{paint.color.set(finish.value);paint.metalness=finish.selectedIndex===1?.48:.76;draw()}
   let angle=.65,zoom=1,previous
   function draw(){
     const w=canvas.parentNode.clientWidth,h=canvas.parentNode.clientHeight
@@ -164,9 +192,9 @@ try {
     renderer.setSize(w,h,false)
     camera.aspect=w/h
     camera.updateProjectionMatrix()
-    const distance=Math.max(5.95,11.75/camera.aspect)/zoom
+    const distance=Math.max(style.value==='SUV'?7.25:6.75,12.4/camera.aspect)/zoom
     camera.position.set(distance*Math.sin(angle),.77+.22*distance,distance*Math.cos(angle))
-    camera.lookAt(0,.74,0)
+    camera.lookAt(0,style.value==='SUV'?.92:.74,0)
     renderer.render(scene,camera)
   }
   function move(key){
@@ -189,7 +217,8 @@ try {
   canvas.onlostpointercapture=()=>{previous=undefined}
   canvas.hidden=toolbar.hidden=false
   still.hidden=true
-  caption.textContent='Illustrative concept · drag to orbit'
+  caption.textContent='Illustrative only · drag to orbit'
+  canvas.setAttribute('aria-label','Concept car. Left and right rotate, plus and minus zoom, Home resets.')
   draw()
   new ResizeObserver(draw).observe(canvas.parentNode)
 } catch { fallback() }

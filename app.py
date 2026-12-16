@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import intelligence as ai
+import showroom as ui
 
 from llm_backend import check_text, extract, settings
 from predictor import FIELDS, MODELS, frame, load, quote, read_schema, validate
@@ -109,13 +111,12 @@ def extraction_budget():
     return Lock(), []
 
 
-def assisted_entry(text, key, model_id):
-    check_text(text)
+def reserve(text, last):
     normalized = " ".join(text.casefold().split())
     lock, starts = extraction_budget()
     with lock:
         now = monotonic()
-        if state.get("last_extraction") == normalized:
+        if state.get(last) == normalized:
             raise ValueError("Already extracted. Edit the fields or describe a change.")
         if state.get("extractions", 0) >= 10:
             raise ValueError("Session limit reached. Continue with manual entry.")
@@ -124,7 +125,12 @@ def assisted_entry(text, key, model_id):
             raise ValueError("Extraction is busy. Try later or enter details manually.")
         starts.append(now)
         state.extractions = state.get("extractions", 0) + 1
-        state.last_extraction = normalized
+        state[last] = normalized
+
+
+def assisted_entry(text, key, model_id):
+    check_text(text)
+    reserve(text,"last_extraction")
     try:
         return extract(text, key, model_id)
     except ValueError:
@@ -157,7 +163,7 @@ def valuation():
         st.title("Value, beyond the surface.")
         st.write("Intelligent vehicle valuation through natural language and machine learning.")
     try:
-        right.iframe(showroom(),height=320,alt="Interactive graphite sedan")
+        right.iframe(showroom(),height=365,alt="Illustrative 3D showroom")
     except OSError:
         if Path("assets/vehicle.svg").exists():
             right.image("assets/vehicle.svg",width="stretch")
@@ -255,6 +261,10 @@ def valuation():
             effects=parts[FIELDS].sort_values(key=abs,ascending=False)
             st.table(pd.DataFrame({"Feature":effects.index,"Change (PKR)":[f"{v:+,.0f}" for v in effects]}))
             st.caption("Signed contributions describe the model. They do not establish cause.")
+        ui.range_note(price)
+        ui.asking(price,"seller_price")
+        ui.evidence(valid)
+        ui.waterfall(parts.to_dict())
 
 
 def analytics():
@@ -274,6 +284,17 @@ def analytics():
     chart("importance")
     st.caption("Permutation measures the change in MAE after shuffling. Mean absolute SHAP summarizes 40 held-out profiles. A signed effect explains one estimate.")
     st.dataframe(pd.read_csv(OUT/"importance.csv",index_col=0))
+    imp=pd.read_csv(OUT/"importance.csv",index_col=0)
+    metric=st.selectbox("Importance measure",list(imp.columns))
+    st.bar_chart(imp[metric],color="#B8B1A3")
+    for name in ["price_band","make"]:
+        errors=pd.read_csv(OUT/f"errors_{name}.csv").rename(columns={"mean":"MAE","size":"Listings"})
+        st.write("Absolute error by "+name.replace("_"," "))
+        st.dataframe(errors.sort_values("Listings",ascending=False),hide_index=True)
+    band=ai.calibration()
+    st.subheader("Separate interval experiment")
+    st.write(f"Nominal 90% · held-out {band['coverage']:.2%} · mean width PKR {band['mean_width']:,.0f} · median PKR {band['median_width']:,.0f}")
+    st.caption("Grouped training-fold relative errors. Coverage can differ for individual models and future listings.")
     st.subheader("Language extraction and pipeline")
     offline = Path("results/live/offline.json")
     if offline.exists() and read(offline)["model_sha256"] == read(MODELS/"model_metadata.json")["sha256"]:
@@ -339,16 +360,20 @@ Computer Science · BS Cyber Security · BS-CYS-F24A
         st.json(read(MODELS/"model_metadata.json"))
 
 
-logo,nav=st.columns([1,3])
-logo.image("assets/logo.svg",width=185)
-pages={"01 / Valuation":valuation,"02 / Analytics":analytics,"03 / Market":market,"04 / System":system}
-page=nav.radio("Navigation",list(pages),horizontal=True,label_visibility="collapsed")
+st.sidebar.image("assets/logo.svg",width=185)
+st.sidebar.caption("MIDNIGHT SHOWROOM   /   V2")
+pages={"01 / Valuation":valuation,
+       "02 / AI Concierge":lambda:ui.concierge(resources,read_schema(),reserve,settings),
+       "03 / Compare & Simulate":lambda:ui.compare(resources,read_schema()),
+       "04 / Analytics":analytics,"05 / Market":market,"06 / System":system}
+page=st.sidebar.radio("Navigation",list(pages),key="page",label_visibility="collapsed")
+st.sidebar.caption("Historical evidence · PKR")
 if page != "01 / Valuation":
     state.pop("result",None)
 st.caption("Historical PakWheels asking prices only. No live 2026 prices, verified sales, condition checks, official appraisals or guaranteed resale values.")
 try:
     pages[page]()
-except (OSError,json.JSONDecodeError):
+except (OSError,ValueError):
     st.error("Required local files are missing or unreadable. Check the deployment bundle.")
 st.divider()
 st.caption("AXLEWORTH.   /   Know the worth behind the wheels.")

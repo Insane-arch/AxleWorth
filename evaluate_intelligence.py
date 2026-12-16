@@ -54,7 +54,7 @@ def main():
         row["seconds"]=round(time.perf_counter()-start,3)
         rows.append(row)
         print(i,row.get("tool"),row.get("http"),flush=True)
-        if row["attempts"]:time.sleep(2)
+        if row["attempts"]:time.sleep(17)
     report=dict(model=model_id,fixture=digest(CASES),cases=len(rows),requests=sum(r["attempts"] for r in rows),
                 seconds_mean=mean(r["seconds"] for r in rows),seconds_median=median(r["seconds"] for r in rows))
     for k in ["routing","arguments","executed","clarified","grounded"]:

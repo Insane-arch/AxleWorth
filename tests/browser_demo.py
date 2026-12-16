@@ -6,7 +6,7 @@ from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 
 URL = "http://127.0.0.1:8501"
-SHOTS=Path("docs/screenshots")
+SHOTS=Path("results/colab/browser-checks")
 FIELDS = [("Manufacturer","Toyota"), ("Model","Corolla"), ("Model year","2018"),
           ("Engine","1.6L"), ("Transmission","auto"), ("Fuel","Petrol"),
           ("Mileage","85 hazar km"), ("Listing city","Lahore")]
@@ -88,7 +88,9 @@ if __name__=="__main__":
             viewer(page)
             prices.add(valuation(page,width==1366 and "--live" in sys.argv))
             check(page,width)
-            for nav,title in [("02 / Analytics","Model performance"),("03 / Market","Historical listings"),("04 / System","Inside AxleWorth")]:
+            for nav,title in [("04 / Analytics","Model performance"),("05 / Market","Historical listings"),("06 / System","Inside AxleWorth")]:
+                if page.get_by_text(nav,exact=True).first.bounding_box()["x"]<0:
+                    page.locator('[data-testid="stExpandSidebarButton"]').first.click()
                 page.get_by_text(nav,exact=True).first.click()
                 page.get_by_text(title,exact=True).first.wait_for()
                 page.wait_for_timeout(1400)

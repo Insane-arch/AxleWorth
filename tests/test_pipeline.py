@@ -172,7 +172,7 @@ def test_manual():
     calculate(at)
     at.text_input(key="year").input("").run()
     assert "result" not in at.session_state and at.button[-1].disabled
-    for name in ["02 / Analytics","03 / Market","04 / System"]:
+    for name in ["04 / Analytics","05 / Market","06 / System"]:
         at.radio[0].set_value(name).run()
         assert not at.exception
     at.radio[0].set_value("01 / Valuation").run()

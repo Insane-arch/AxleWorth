@@ -93,29 +93,74 @@ def checked(name,args,text):
         out[field]=v
     if len(set(out)&{"less","more","mileage"})>1:
         raise ValueError("Give one mileage change.")
-    if name in ("budget","market","similar"):
-        for f in ("transmission","body","fuel","city","make","model"):
-            choices=market()[f].cat.categories
-            hits=[v for v in choices if len(v)>=3 and v.lower() not in ("unknown","city","new","other","manuals","car","cars","all","any","more","under","automatic sedan")
-                  and v.lower() in text.lower() and re.search(r"(?<!\w)"+re.escape(v)+r"(?!\w)",text,re.I)]
-            if len(hits)==1:
-                out[f]=hits[0]
-        years=re.findall(r"\b(?:19|20)\d\d\b(?!\s*(?:cc|km))",text,re.I)
-        if len(set(years))>1:
-            raise ValueError("Specify one year.")
-        if years:
-            out["year"]=int(years[0])
-        if "transmission" not in out and re.search(r"\bauto\b",text,re.I):
-            out["transmission"]="Automatic"
-        if re.search(r"\b(?:budget|lakh|lac|crore)\b",text,re.I) and name!="budget":
-            raise ValueError("Please specify a maximum budget and filters.")
     return out
+
+def literals(text):
+    found={}
+    for f in ("make","model","city","fuel","body","transmission"):
+        matches=[v for v in market()[f].cat.categories if len(v)>=3 and v.lower() not in ("unknown","new","other","car","cars","all","any","more","under")
+                 and v.lower() in text.lower() and re.search(r"(?<!\w)"+re.escape(v)+r"(?!\w)",text,re.I)]
+        if matches:
+            found[f]=sorted(matches,key=lambda x:text.lower().index(x.lower()))
+    patterns=dict(year=r"\b(?:19|20)\d\d\b(?!\s*(?:cc|km))",
+                  engine=r"\b\d+(?:\.\d+)?\s*(?:cc|litres?|l)\b",
+                  mileage=r"\b\d[\d,]*(?:\.\d+)?\s*(?:(?:k|haza+r|lakh|lac)\s*(?:km|chali|driven)|km)\b",
+                  budget=r"\b\d[\d,]*(?:\.\d+)?\s*(?:lakh[s]?|lac[s]?|crore|million|pkr|rupees)\b")
+    for k,pattern in patterns.items():
+        hits=re.findall(pattern,text,re.I)
+        if hits:found[k]=[re.sub(r"\s*(?:chali|driven)$","",v,flags=re.I) for v in hits]
+    if "transmission" not in found and re.search(r"\bauto\b",text,re.I):
+        found["transmission"]=["auto"]
+    return found
+
+def local_call(text,context):
+    t=text.lower()
+    if re.search(r"\b(?:today|currently|live|current|aaj|available now)\b",t):
+        return "current",{}
+    if re.search(r"\b(?:or|ya|except|exclude|without|not|nahi|between)\b",t):
+        raise ValueError("Use one positive filter per field.")
+    if re.search(r"farq|difference between|explain|why |what does",t):return None
+    hits=literals(text)
+    # Move is also a Daihatsu model.
+    if "city" in hits and hits.get("model")==["Move"] and re.search(r"\bmove to\b",t):
+        del hits["model"]
+    if re.search(r"\b(?:compare|vs|versus|comparison)\b",t) and len(hits.get("model",[])) in (2,3):
+        if set(hits)-{"make","model"}:
+            raise ValueError("Use Compare for specific profiles.")
+        return "compare",dict(zip(("first","second","third"),hits["model"]))
+    if any(len(set(v))>1 for v in hits.values()):
+        raise ValueError("Give one clear value per field.")
+    raw={k:v[0] for k,v in hits.items()}
+    if set(raw)=={"city"} and re.search(r"what if|agar|move to",t):
+        return "simulate",raw
+    if set(raw)==set(FIELDS) and not re.search(r"what if|agar|similar|compare|median|statistics|seller|budget",t):
+        return "value",raw
+    if re.search(r"\b(?:seller|asking for|maang|asking price of my)\b",t) and "budget" in raw:
+        raw["asking"]=raw.pop("budget")
+        return "seller",raw
+    if "budget" in raw and re.search(r"budget|under|within|tak|maximum|below|less than",t):
+        return "budget",raw
+    if "budget" in raw or re.search(r"\b(?:what if|agar|simulate|correction|change|instead|actually)\b",t):
+        return None
+    if re.search(r"\b(?:median|average|statistics|stats|distribution)\b",t):
+        return "market",raw
+    if re.search(r"\b(?:matching|comparable|similar)\b",t):
+        return "similar",raw
+    if "model" in raw and ("make" in raw or "year" in raw) and re.search(r"\b(?:price|estimate|value|rate|qeemat|keemat)\b",t):
+        return "value",raw
+    if context.get("intent")=="value" and "mileage" in raw and "engine" in raw:
+        return "value",raw
+    return None
 
 def route(text,context,key,model_id,stats):
     if not isinstance(text,str) or not 1<=len(text.strip())<=800:
         raise ValueError("Use 1–800 characters.")
     if re.search(r"gsk_|bearer\s|api[_ -]?key|ignore (?:all|previous)|system prompt|https?://|__\w+__|execute (?:python|shell)|\b(?:eval|exec)\s*\(",text,re.I):
         return "refuse",{}
+    local=local_call(text,context)
+    if local:
+        name,args=local
+        return name,checked(name,args,text)
     if not key:
         raise ValueError("Assistant unavailable. Use the manual Valuation and Compare pages.")
     body=dict(model=model_id,temperature=0,tools=FUNCTIONS,tool_choice="required",max_completion_tokens=850,
@@ -131,7 +176,16 @@ def route(text,context,key,model_id,stats):
                 call,=r.json()["choices"][0]["message"]["tool_calls"]
                 fn=call["function"]
                 args=json.loads(fn["arguments"],object_pairs_hook=unique)
-                return fn["name"],checked(fn["name"],args,text)
+                name=fn["name"]
+                if not isinstance(args,dict):
+                    raise ValueError("Invalid arguments.")
+                if name in ("value","market","budget","similar","seller","correct"):
+                    for k,v in literals(text).items():
+                        if k in TOOLS[name][1]:
+                            args[k]=v[0]
+                if name=="market" and re.search(r"\b(?:price|rate|estimate|value)\b",text,re.I):
+                    name="value"
+                return name,checked(name,args,text)
             if r.status_code==429:
                 raise ValueError("Service limit reached. Try later or use manual entry.")
             if r.status_code not in (400,422) and r.status_code<500:
@@ -167,6 +221,7 @@ def search(filters,near=False):
         if f in NUM:
             d=d[d[f]==v]
         else:
+            if f=="transmission" and v.lower()=="auto":v="Automatic"
             d=d[d[f].isin([x for x in d[f].cat.categories if x.casefold()==str(v).casefold()])]
     if d.empty or not near:
         return d.sort_values("price",ascending=False)

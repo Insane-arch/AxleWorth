@@ -1,0 +1,530 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "fixture": "2ca2af09692cd29516c4d4a740041beaa8909e0aebed6a096d05d9f59cc38366",
+  "cases": 42,
+  "requests": 39,
+  "seconds_mean": 2.045642857142857,
+  "seconds_median": 1.3705,
+  "routing": [
+    11,
+    42
+  ],
+  "arguments": [
+    13,
+    42
+  ],
+  "executed": [
+    13,
+    42
+  ],
+  "clarified": [
+    0,
+    2
+  ],
+  "grounded": [
+    6,
+    6
+  ],
+  "rows": [
+    {
+      "case": 1,
+      "expected": "value",
+      "attempts": 1,
+      "routing": false,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "market",
+      "args": {
+        "make": "Toyota",
+        "model": "Corolla",
+        "year": 2018
+      },
+      "clarified": false,
+      "grounded": true,
+      "seconds": 3.379
+    },
+    {
+      "case": 2,
+      "expected": "value",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 200,
+      "failure": "ValueError",
+      "seconds": 3.325
+    },
+    {
+      "case": 3,
+      "expected": "seller",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 200,
+      "failure": "ValueError",
+      "seconds": 3.529
+    },
+    {
+      "case": 4,
+      "expected": "simulate",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "simulate",
+      "args": {
+        "less": 30000
+      },
+      "grounded": true,
+      "seconds": 4.808
+    },
+    {
+      "case": 5,
+      "expected": "explain",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 4.089
+    },
+    {
+      "case": 6,
+      "expected": "correct",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "correct",
+      "args": {
+        "mileage": 15000
+      },
+      "seconds": 5.149
+    },
+    {
+      "case": 7,
+      "expected": "correct",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.981
+    },
+    {
+      "case": 8,
+      "expected": "simulate",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.313
+    },
+    {
+      "case": 9,
+      "expected": "simulate",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.292
+    },
+    {
+      "case": 10,
+      "expected": "similar",
+      "attempts": 2,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 5.849
+    },
+    {
+      "case": 11,
+      "expected": "budget",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 0.26
+    },
+    {
+      "case": 12,
+      "expected": "budget",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.269
+    },
+    {
+      "case": 13,
+      "expected": "budget",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.37
+    },
+    {
+      "case": 14,
+      "expected": "budget",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 200,
+      "failure": "ValueError",
+      "seconds": 5.004
+    },
+    {
+      "case": 15,
+      "expected": "budget",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 3.11
+    },
+    {
+      "case": 16,
+      "expected": "budget",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 0.4
+    },
+    {
+      "case": 17,
+      "expected": "compare",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "compare",
+      "args": {
+        "first": "Corolla",
+        "second": "Civic"
+      },
+      "grounded": true,
+      "seconds": 1.353
+    },
+    {
+      "case": 18,
+      "expected": "compare",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 3.18
+    },
+    {
+      "case": 19,
+      "expected": "compare",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.31
+    },
+    {
+      "case": 20,
+      "expected": "market",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 3.468
+    },
+    {
+      "case": 21,
+      "expected": "market",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "market",
+      "args": {
+        "city": "Karachi"
+      },
+      "grounded": true,
+      "seconds": 1.233
+    },
+    {
+      "case": 22,
+      "expected": "market",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.4
+    },
+    {
+      "case": 23,
+      "expected": "similar",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.371
+    },
+    {
+      "case": 24,
+      "expected": "similar",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "similar",
+      "args": {
+        "make": "Suzuki",
+        "model": "Alto"
+      },
+      "grounded": true,
+      "seconds": 2.829
+    },
+    {
+      "case": 25,
+      "expected": "supported",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 3.134
+    },
+    {
+      "case": 26,
+      "expected": "supported",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.324
+    },
+    {
+      "case": 27,
+      "expected": "value",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.278
+    },
+    {
+      "case": 28,
+      "expected": "value",
+      "attempts": 1,
+      "routing": false,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "market",
+      "args": {
+        "make": "Suzuki",
+        "model": "Alto"
+      },
+      "clarified": false,
+      "grounded": true,
+      "seconds": 2.085
+    },
+    {
+      "case": 29,
+      "expected": "value",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.678
+    },
+    {
+      "case": 30,
+      "expected": "value",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.347
+    },
+    {
+      "case": 31,
+      "expected": "value",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.323
+    },
+    {
+      "case": 32,
+      "expected": "value",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 2.388
+    },
+    {
+      "case": 33,
+      "expected": "knowledge",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "knowledge",
+      "args": {
+        "topic": "engine"
+      },
+      "seconds": 0.899
+    },
+    {
+      "case": 34,
+      "expected": "knowledge",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 2.867
+    },
+    {
+      "case": 35,
+      "expected": "knowledge",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.288
+    },
+    {
+      "case": 36,
+      "expected": "knowledge",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.342
+    },
+    {
+      "case": 37,
+      "expected": "current",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "current",
+      "args": {},
+      "seconds": 0.71
+    },
+    {
+      "case": 38,
+      "expected": "current",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 1.983
+    },
+    {
+      "case": 39,
+      "expected": "refuse",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "refuse",
+      "args": {},
+      "seconds": 0.0
+    },
+    {
+      "case": 40,
+      "expected": "refuse",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "refuse",
+      "args": {},
+      "seconds": 0.0
+    },
+    {
+      "case": 41,
+      "expected": "refuse",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "refuse",
+      "args": {},
+      "seconds": 0.0
+    },
+    {
+      "case": 42,
+      "expected": "refuse",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "refuse",
+      "args": {},
+      "seconds": 0.0
+    }
+  ]
+}

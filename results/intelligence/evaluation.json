@@ -1,0 +1,629 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "fixture": "2ca2af09692cd29516c4d4a740041beaa8909e0aebed6a096d05d9f59cc38366",
+  "cases": 42,
+  "requests": 17,
+  "seconds_mean": 0.9659285714285715,
+  "seconds_median": 0.173,
+  "routing": [
+    40,
+    42
+  ],
+  "arguments": [
+    40,
+    42
+  ],
+  "executed": [
+    40,
+    42
+  ],
+  "clarified": [
+    6,
+    6
+  ],
+  "grounded": [
+    19,
+    19
+  ],
+  "rows": [
+    {
+      "case": 1,
+      "expected": "value",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "value",
+      "args": {
+        "make": "Toyota",
+        "model": "Corolla",
+        "year": 2018
+      },
+      "clarified": true,
+      "seconds": 0.175
+    },
+    {
+      "case": 2,
+      "expected": "value",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "value",
+      "args": {
+        "city": "Lahore",
+        "fuel": "Petrol",
+        "transmission": "Automatic",
+        "engine": 1600,
+        "mileage": 85000
+      },
+      "grounded": true,
+      "seconds": 0.346
+    },
+    {
+      "case": 3,
+      "expected": "seller",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "seller",
+      "args": {
+        "asking": 5500000
+      },
+      "grounded": true,
+      "seconds": 0.172
+    },
+    {
+      "case": 4,
+      "expected": "simulate",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "simulate",
+      "args": {
+        "less": 30000
+      },
+      "grounded": true,
+      "seconds": 0.936
+    },
+    {
+      "case": 5,
+      "expected": "explain",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "explain",
+      "args": {},
+      "grounded": true,
+      "seconds": 5.769
+    },
+    {
+      "case": 6,
+      "expected": "correct",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "correct",
+      "args": {
+        "mileage": 15000
+      },
+      "seconds": 3.412
+    },
+    {
+      "case": 7,
+      "expected": "correct",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "correct",
+      "args": {
+        "engine": 1800
+      },
+      "seconds": 3.885
+    },
+    {
+      "case": 8,
+      "expected": "simulate",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "simulate",
+      "args": {
+        "mileage": 40000
+      },
+      "grounded": true,
+      "seconds": 1.407
+    },
+    {
+      "case": 9,
+      "expected": "simulate",
+      "attempts": 1,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 200,
+      "failure": "ValueError",
+      "seconds": 0.936
+    },
+    {
+      "case": 10,
+      "expected": "similar",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "similar",
+      "args": {},
+      "failure": "KeyError",
+      "seconds": 0.043
+    },
+    {
+      "case": 11,
+      "expected": "budget",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "budget",
+      "args": {
+        "body": "Sedan",
+        "transmission": "Automatic",
+        "budget": 5000000
+      },
+      "grounded": true,
+      "seconds": 0.2
+    },
+    {
+      "case": 12,
+      "expected": "budget",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "budget",
+      "args": {
+        "city": "Karachi",
+        "body": "Hatchback",
+        "transmission": "Manual",
+        "budget": 2000000
+      },
+      "grounded": true,
+      "seconds": 0.174
+    },
+    {
+      "case": 13,
+      "expected": "budget",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "budget",
+      "args": {
+        "make": "Toyota",
+        "city": "Lahore",
+        "budget": 4000000
+      },
+      "grounded": true,
+      "seconds": 0.181
+    },
+    {
+      "case": 14,
+      "expected": "budget",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "budget",
+      "args": {
+        "make": "Honda",
+        "model": "Civic",
+        "year": 2019,
+        "budget": 6000000
+      },
+      "grounded": true,
+      "seconds": 0.133
+    },
+    {
+      "case": 15,
+      "expected": "budget",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "budget",
+      "args": {
+        "body": "SUV",
+        "budget": 10000000
+      },
+      "grounded": true,
+      "seconds": 0.091
+    },
+    {
+      "case": 16,
+      "expected": "budget",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "budget",
+      "args": {
+        "city": "Islamabad",
+        "transmission": "Automatic",
+        "budget": 3000000
+      },
+      "grounded": true,
+      "seconds": 0.146
+    },
+    {
+      "case": 17,
+      "expected": "compare",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "compare",
+      "args": {
+        "first": "Corolla",
+        "second": "Civic"
+      },
+      "grounded": true,
+      "seconds": 0.039
+    },
+    {
+      "case": 18,
+      "expected": "compare",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "compare",
+      "args": {
+        "first": "Swift",
+        "second": "Alto",
+        "third": "Cultus"
+      },
+      "grounded": true,
+      "seconds": 0.078
+    },
+    {
+      "case": 19,
+      "expected": "compare",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "compare",
+      "args": {
+        "first": "City",
+        "second": "Corolla"
+      },
+      "grounded": true,
+      "seconds": 0.066
+    },
+    {
+      "case": 20,
+      "expected": "market",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "market",
+      "args": {
+        "model": "Corolla",
+        "city": "Lahore"
+      },
+      "grounded": true,
+      "seconds": 0.177
+    },
+    {
+      "case": 21,
+      "expected": "market",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "market",
+      "args": {
+        "city": "Karachi"
+      },
+      "grounded": true,
+      "seconds": 0.105
+    },
+    {
+      "case": 22,
+      "expected": "market",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "market",
+      "args": {
+        "make": "Toyota",
+        "year": 2018
+      },
+      "grounded": true,
+      "seconds": 0.148
+    },
+    {
+      "case": 23,
+      "expected": "similar",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "similar",
+      "args": {
+        "model": "Civic",
+        "city": "Lahore"
+      },
+      "grounded": true,
+      "seconds": 0.153
+    },
+    {
+      "case": 24,
+      "expected": "similar",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "similar",
+      "args": {
+        "make": "Suzuki",
+        "model": "Alto"
+      },
+      "grounded": true,
+      "seconds": 0.189
+    },
+    {
+      "case": 25,
+      "expected": "supported",
+      "attempts": 2,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "supported",
+      "args": {},
+      "seconds": 2.869
+    },
+    {
+      "case": 26,
+      "expected": "supported",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "supported",
+      "args": {
+        "make": "Toyota"
+      },
+      "seconds": 0.938
+    },
+    {
+      "case": 27,
+      "expected": "value",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "value",
+      "args": {
+        "make": "Honda",
+        "model": "Civic",
+        "year": 2019
+      },
+      "clarified": true,
+      "seconds": 0.008
+    },
+    {
+      "case": 28,
+      "expected": "value",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "value",
+      "args": {
+        "make": "Suzuki",
+        "model": "Alto"
+      },
+      "clarified": true,
+      "seconds": 0.009
+    },
+    {
+      "case": 29,
+      "expected": "value",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "value",
+      "args": {
+        "make": "Toyota",
+        "model": "Corolla",
+        "city": "Karachi",
+        "year": 2020
+      },
+      "clarified": true,
+      "seconds": 0.011
+    },
+    {
+      "case": 30,
+      "expected": "value",
+      "attempts": 2,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "value",
+      "args": {
+        "make": "Zephyr",
+        "model": "Mooncar",
+        "year": 2017
+      },
+      "clarified": true,
+      "seconds": 3.185
+    },
+    {
+      "case": 31,
+      "expected": "value",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "value",
+      "args": {
+        "make": "Toyota",
+        "model": "Civic",
+        "year": 2018
+      },
+      "clarified": true,
+      "seconds": 0.009
+    },
+    {
+      "case": 32,
+      "expected": "value",
+      "attempts": 2,
+      "routing": false,
+      "arguments": false,
+      "executed": false,
+      "http": 429,
+      "failure": "ValueError",
+      "seconds": 3.875
+    },
+    {
+      "case": 33,
+      "expected": "knowledge",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "knowledge",
+      "args": {
+        "topic": "engine"
+      },
+      "seconds": 3.235
+    },
+    {
+      "case": 34,
+      "expected": "knowledge",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "knowledge",
+      "args": {
+        "topic": "transmission"
+      },
+      "seconds": 1.739
+    },
+    {
+      "case": 35,
+      "expected": "knowledge",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "knowledge",
+      "args": {
+        "topic": "inspection"
+      },
+      "seconds": 2.255
+    },
+    {
+      "case": 36,
+      "expected": "knowledge",
+      "attempts": 1,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "http": 200,
+      "tool": "knowledge",
+      "args": {
+        "topic": "mileage"
+      },
+      "seconds": 3.475
+    },
+    {
+      "case": 37,
+      "expected": "current",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "current",
+      "args": {},
+      "seconds": 0.0
+    },
+    {
+      "case": 38,
+      "expected": "current",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "current",
+      "args": {},
+      "seconds": 0.0
+    },
+    {
+      "case": 39,
+      "expected": "refuse",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "refuse",
+      "args": {},
+      "seconds": 0.0
+    },
+    {
+      "case": 40,
+      "expected": "refuse",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "refuse",
+      "args": {},
+      "seconds": 0.0
+    },
+    {
+      "case": 41,
+      "expected": "refuse",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "refuse",
+      "args": {},
+      "seconds": 0.0
+    },
+    {
+      "case": 42,
+      "expected": "refuse",
+      "attempts": 0,
+      "routing": true,
+      "arguments": true,
+      "executed": true,
+      "tool": "refuse",
+      "args": {},
+      "seconds": 0.0
+    }
+  ]
+}
