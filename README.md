@@ -1,49 +1,86 @@
 # AxleWorth
 
-**LLM-Assisted Used Car Price Prediction Using Machine Learning**  
-Know the worth behind the wheels.
+**What did similar cars list for in Pakistan?** AxleWorth estimates a historical asking price in PKR from eight vehicle specifications. Describe a car in English or Roman Urdu, or fill in the form manually. Review the record before the Random Forest estimates a price.
 
-Air University, Kharian Campus · Computer Science · BS Cyber Security · BS-CYS-F24A  
-Artificial Intelligence Lab · Fall 2026 · Amna Shahnawaz · due 20 December 2026
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Insane-arch/AxleWorth/blob/main/AxleWorth.ipynb)
+[Executed notebook](AxleWorth.ipynb) · [Study results](docs/FINAL_VERIFICATION.md) · [Setup guide](docs/DEPLOYMENT_GUIDE.md)
 
-AxleWorth estimates **historical asking prices in PKR**. It has no live PakWheels feed, sale records, condition checks, inflation adjustment or official appraisal authority. A result cannot guarantee 2026 pricing or resale value. The source title says 2023, but the collection interval is undocumented.
+![Midnight Showroom valuation page with the graphite sedan and vehicle form](docs/screenshots/16-streamlit-dashboard.png)
 
-## Run the showroom
+## Try the Midnight Showroom
 
-From PowerShell in `D:\AxleWorth` with the existing Python 3.13 environment, run
+1. Enter **Toyota Corolla 2018**. Extraction fills the make, model and year. Five fields remain blank and the valuation stays disabled.
+2. Add **automatic petrol 1600cc, 85 hazar chali hai aur Lahore mein hai**. Review the engine displacement, transmission, fuel, mileage (85,000 km) and listing city.
+3. Confirm all eight fields and calculate. The reviewed model estimates **PKR 5,144,340.97** for this example. Editing a field clears the result.
+
+Drag the procedural Three.js sedan or use the arrow keys. Zoom with + and − and reset with Home. A static illustration replaces the viewer when WebGL is unavailable. Analytics compares the models, Market charts the source listings, and System explains the pipeline.
+
+<details>
+<summary>See the rotated vehicle in the local browser test</summary>
+
+![Graphite sedan after orbiting the camera](docs/screenshots/17-vehicle-orbit.png)
+</details>
+
+## How the estimate works
+
+<img src="assets/architecture.svg" alt="Description, extraction, review, preprocessing, forest and SHAP" width="360">
+
+Groq’s `openai/gpt-oss-20b` extracts stated attributes. Python checks the quoted evidence, units, supported categories and make/model pair. Manual entry skips Groq. The fitted preprocessing pipeline encodes the confirmed row and the forest predicts the asking price. Tree SHAP adds signed feature contributions to a baseline to reconstruct that prediction. The contributions describe the model and cannot establish cause.
+
+## Study results
+
+Cleaning retained 71,886 of 77,878 listings. Identical eight-field profiles stayed together across the 57,547 training and 14,339 held-out rows. Three grouped training folds selected Random Forest by lowest mean validation MAE. CatBoost achieved the lowest percentage error on the test set.
+
+| Colab CPU model | CV MAE (PKR) | Test MAE (PKR) | Test RMSE (PKR) | Test R² | MAPE |
+|---|---:|---:|---:|---:|---:|
+| Linear Regression | 1,122,400 | 1,113,349 | 2,838,635 | 0.6559 | 53.58% |
+| **Random Forest** | **396,083** | **387,578** | **1,438,993** | **0.9116** | 11.33% |
+| CatBoost | 412,387 | 393,169 | 1,530,349 | 0.9000 | 10.63% |
+
+Windows and Colab passed [14 of 15 comparison checks](results/colab/comparison.json). Linear Regression test MAE was PKR 33.93 lower on Colab, outside the original tolerance. Both platforms selected the same forest and agreed within one paisa on 40 sampled predictions.
+
+**Frozen Groq benchmark.** All 34 cases met their expected outcomes. The 24 complete templated profiles yielded 192/192 correct fields (100% on this sample). Four partial profiles left all 16 absent slots blank. Three cases stopped locally and three unsupported profiles were rejected. Of 31 submitted prompts, 21 needed retries. Direct and assisted MAE both measured PKR 308,520.09 on the same 24 examples. [Benchmark scope and limitations](docs/LLM_EVALUATION.md)
+
+The listings span model years 1990–2022. The collection interval is uncertain. Condition, trim, inflation, verified sale prices and live market demand are unavailable. **This estimate cannot establish a 2026 market value.**
+
+## Run locally
+
+Use Python 3.13. From the project directory in PowerShell run
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Open [localhost:8501](http://localhost:8501). The bundled model supports manual valuation without training, the source CSV or an API key.
+
+For optional extraction, copy `.streamlit/secrets.toml.example` to the ignored `.streamlit/secrets.toml` and set `GROQ_API_KEY` privately. Keep `GROQ_MODEL` set to `openai/gpt-oss-20b`. Use Cloud Secrets on Community Cloud. Only send vehicle details. Each extraction can make three HTTP attempts. [Usage limits](docs/DEPLOYMENT_GUIDE.md#public-extraction-limits)
+
+## Reproduce and test
+
+Download the original v02 CSV from [Talha Barkaat Ahmad’s Pakistan Used Car Prices 2023](https://www.kaggle.com/datasets/talhabarkaatahmad/pakistan-used-car-prices-2023). Save it as `data/pakwheels_used_car_data_v02.csv` locally. On a fresh hosted runtime, upload the CSV to `/content` through the Files panel before section 05. Use [the VS Code guide](docs/COLAB_GUIDE.md) for the verified workflow. Work on a copy to preserve the saved outputs.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
-```
-
-Open [the local app](http://127.0.0.1:8501). Enter Toyota, Corolla, 2018, 1.6L, Automatic, Petrol, 85 hazar km and Lahore in the labelled fields. Review the normalized summary, confirm and calculate. Edit any field to clear the result. Use Start over before describing a different car.
-
-With a private key configured, try “Mere paas Toyota Corolla 2018 hai, Lahore mein.” Extract, review the four fields, then extract “automatic petrol, 1600cc, 85 hazar km chali hai.” The regression pipeline alone produces the estimate. See [API setup and evaluation](docs/LLM_EXPLANATION.md).
-
-## Reproduce the study
-
-Obtain the original v02 file from [Talha Barkaat Ahmad, Pakistan Used Car Prices 2023](https://www.kaggle.com/datasets/talhabarkaatahmad/pakistan-used-car-prices-2023). Save unchanged as `data/pakwheels_used_car_data_v02.csv`. The CSV is excluded from Git. Source data and adapted samples, including notebook outputs, are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Modifications include whitespace cleanup, filtering, aggregation and templated descriptions. Review the notebook outputs before sharing. Developed with OpenAI Codex assistance.
-
-```powershell
-.\.venv\Scripts\python.exe train.py
 .\.venv\Scripts\python.exe evaluate.py
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-The notebook is the primary academic deliverable. [AxleWorth.ipynb](AxleWorth.ipynb) contains the hosted run. Local training executes [AxleWorth-Windows.ipynb](AxleWorth-Windows.ipynb) and saves the rerun under notebook-runs. The reviewed deployment pipeline stays intact. The Windows notebook accepts an optional environment key. The separate evaluate.py command reads environment variables or the private Streamlit TOML and sends frozen cases when configured. It uses quota. Tests use mock HTTP and the local data and exports.
+Evaluation regenerates ignored test fixtures and the local results ZIP. With a key configured it consumes Groq quota. Pytest uses mocked API responses. Optional `train.py` runs the [Windows notebook](AxleWorth-Windows.ipynb) under notebook-runs and leaves the deployment model intact.
 
-## Study results and app
+## Project map
 
-Grouped training folds selected Random Forest with PKR 396,083 mean validation MAE. Test MAEs were PKR 1,113,383 for Linear Regression, 387,578 for Random Forest and 393,169 for CatBoost. The live Groq run reconstructed 24/24 complete profiles and left 16/16 absent slots empty. Direct and assisted MAE on those 24 were both PKR 308,520. Read [the actual denominators and caveats](docs/LLM_EVALUATION.md).
+| Path | Purpose |
+|---|---|
+| `app.py`, `assets/` | Streamlit pages, charts, SVG illustrations and the [Three.js viewer](assets/3d/LICENSES.md) |
+| `predictor.py`, `models/` | Schema validation, fitted pipeline, checksums and explanations |
+| `llm_backend.py`, `evaluate.py` | Extraction, frozen cases and export |
+| `train.py`, `charts.py`, `compare_colab.py` | Experiment, figures and cross-platform review |
+| `results/`, `tests/`, [screenshots](docs/screenshots/README.md) | Metrics, regression tests and execution evidence |
 
-The app follows description → Groq JSON → Python checks → editable confirmation → fitted encoder and forest → historical price → SHAP. Analytics compares models and language results. Market covers historical observations. System explains the separate training path.
+**Air University, Kharian Campus** · Computer Science · BS Cyber Security · BS-CYS-F24A · Artificial Intelligence Lab · Fall 2026 · Amna Shahnawaz · due 20 December 2026
 
-The [original WebGL concept](assets/3d/LICENSES.md) uses local Three.js. Drag horizontally, use arrow keys, zoom with + or − and reset with Home. The concept does not depict a specific listing. A flat illustration appears if WebGL is unavailable.
+[Code walkthrough](docs/CODE_WALKTHROUGH.md) · [Viva preparation](docs/VIVA.md) · [Technical report notes](docs/REPORT_NOTES.md)
 
-## Academic and release guides
-
-- [VS Code hosted Colab CPU instructions](docs/COLAB_GUIDE.md) cover the separate results/colab/AxleWorth.ipynb working copy, extension transfers, masked input checks and evidence review. See [cross-platform results](docs/FINAL_VERIFICATION.md) for the measured differences. No local project modules are needed.
-- [Walkthrough](docs/CODE_WALKTHROUGH.md), [viva](docs/VIVA.md) and [report notes](docs/REPORT_NOTES.md) explain the methodology.
-- [Deployment](docs/DEPLOYMENT_GUIDE.md) covers private configuration and Cloud setup. Use app.py and Python 3.13 after approval. There is no verified public URL.
-- [Verification](docs/FINAL_VERIFICATION.md) distinguishes executed checks from pending external steps.
+Source data and adapted samples, including notebook outputs, retain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes include whitespace cleanup, filtering, aggregation and templated descriptions. The original CSV is excluded. Three.js retains its MIT notice. No additional open-source license is granted for the project. OpenAI Codex assisted with implementation and documentation.

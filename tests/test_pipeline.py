@@ -194,6 +194,22 @@ def test_assisted():
         assert post.call_count==2
 
 
+def test_public_extraction_limits():
+    with patch("llm_backend.settings",return_value=("mock","mock")), patch("requests.post",return_value=response()) as post:
+        at=start()
+        at.text_area[0].input(TEXT).run()
+        at.button[0].click().run()
+        at.text_area[0].input(TEXT.upper()).run()
+        at.button[0].click().run()
+        assert "Already extracted" in at.warning[0].value
+        at.session_state.extractions=10
+        next(b for b in at.button if b.label=="Start over").click().run()
+        at.text_area[0].input("Toyota Corolla").run()
+        at.button[0].click().run()
+        assert "Session limit" in at.warning[0].value
+        assert post.call_count==1 and len(at.text_input)==8
+
+
 def test_conflicting_followup():
     reply = dict.fromkeys(FIELDS)
     reply["year"] = "2019"

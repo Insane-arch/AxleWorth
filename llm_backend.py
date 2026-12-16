@@ -88,6 +88,7 @@ def extract(text, key, model, stats=None):
     body = dict(model=model, temperature=0, response_format=fmt,
                 messages=[dict(role="system",content=PROMPT),dict(role="user",content=text)])
     for attempt in range(3):
+        status = None
         if stats is not None:
             stats["attempts"] = attempt + 1
         delay = 1 + attempt
@@ -118,4 +119,6 @@ def extract(text, key, model, stats=None):
             logging.warning("Groq network failure")
         if attempt < 2:
             time.sleep(delay)
+    if status == 429:
+        raise ValueError("Extraction limit reached. Try later or enter details manually.")
     raise ValueError("Extraction failed. Retry later or edit the fields manually.")

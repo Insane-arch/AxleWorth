@@ -2,12 +2,14 @@
 import base64
 import json
 import logging
+from threading import Lock
+from time import monotonic
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
-from llm_backend import extract, settings
+from llm_backend import check_text, extract, settings
 from predictor import FIELDS, MODELS, frame, load, quote, read_schema, validate
 
 st.set_page_config(page_title="AxleWorth · Midnight Showroom", layout="wide")
@@ -66,8 +68,36 @@ def changed():
 
 
 def reset():
-    for field in FIELDS+["description","result","confirm","notice"]:
+    for field in FIELDS+["description","result","confirm","notice","last_extraction"]:
         state.pop(field,None)
+
+
+@st.cache_resource
+def extraction_budget():
+    return Lock(), []
+
+
+def assisted_entry(text, key, model_id):
+    check_text(text)
+    normalized = " ".join(text.casefold().split())
+    lock, starts = extraction_budget()
+    with lock:
+        now = monotonic()
+        if state.get("last_extraction") == normalized:
+            raise ValueError("Already extracted. Edit the fields or describe a change.")
+        if state.get("extractions", 0) >= 10:
+            raise ValueError("Session limit reached. Continue with manual entry.")
+        starts[:] = [t for t in starts if now - t < 3600]
+        if len(starts) >= 60 or sum(now - t < 60 for t in starts) >= 8:
+            raise ValueError("Extraction is busy. Try later or enter details manually.")
+        starts.append(now)
+        state.extractions = state.get("extractions", 0) + 1
+        state.last_extraction = normalized
+    try:
+        return extract(text, key, model_id)
+    except ValueError:
+        state.pop("last_extraction", None)
+        raise
 
 
 @st.cache_resource
@@ -122,7 +152,7 @@ def valuation():
         changed()
         try:
             with st.spinner("Reading specifications…"):
-                values = extract(state.description,key,model_id)
+                values = assisted_entry(state.description,key,model_id)
             conflicts = []
             for field,v in values.items():
                 if v is None:

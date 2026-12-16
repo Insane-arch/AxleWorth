@@ -25,39 +25,14 @@ Use [the VS Code extension guide](COLAB_GUIDE.md). After a successful remote run
 
 On Windows place it in a **new** directory and run `py -3.13 -m zipfile -t AxleWorth-Colab-Results.zip` there. Extract with `Expand-Archive -LiteralPath .\AxleWorth-Colab-Results.zip -DestinationPath .\review` to a fresh folder. Inspect environment.json, case and source checksums, metrics, both artifact hashes and all expected files. Review provenance before loading any joblib file. CRC and SHA checks detect accidental changes but cannot authenticate an unknown author. Keep local verified outputs separate until comparison succeeds. No Drive sync is required.
 
-## GitHub after approval
+## GitHub and Community Cloud
 
-The app reads local models, figures, assets and summaries. Keep the files in one revision. The raw CSV, frozen private cases, largest individual errors, per-case API results, secrets, logs and ZIPs are ignored. A fresh checkout regenerates ignored fixtures during training. Notebook outputs still include sample rows. Review redistribution and attribution before any publication. Retain the CC BY-SA notice in README.
+Use [Insane-arch/AxleWorth](https://github.com/Insane-arch/AxleWorth), branch `main` and entry point `app.py`. The [Colab notebook](https://colab.research.google.com/github/Insane-arch/AxleWorth/blob/main/AxleWorth.ipynb) contains the executed outputs. Clone the repository before running the Windows commands above.
 
-Create an empty **private** GitHub repository named AxleWorth after approval. Leave its initialization options unchecked. With Git authenticated and the project root selected, stage only reviewed paths.
+Select Python 3.13 in [Advanced settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) and set GROQ_API_KEY and GROQ_MODEL in private Cloud Secrets. The root requirements.txt supplies the dependencies. The app needs the tracked models, assets, figures, metrics and language summary. No dataset upload or training is needed at startup. Check Cloud logs and verify both manual and assisted valuation in a signed-out browser after each release.
 
-```powershell
-git status --short
-git add .gitattributes .gitignore .streamlit/config.toml .streamlit/secrets.toml.example README.md AxleWorth.ipynb AxleWorth-Windows.ipynb compare_colab.py app.py train.py predictor.py evaluate.py charts.py llm_backend.py requirements.txt requirements-dev.txt assets docs models results tests
-git diff --cached --stat
-git diff --cached --check
-git check-ignore .streamlit/secrets.toml .env data/pakwheels_used_car_data_v02.csv
-git grep --cached -IlE 'gsk_[[:alnum:]_-]{16,}|github_pat_[[:alnum:]_]{16,}|ghp_[[:alnum:]]{20,}|BEGIN (RSA |EC )?PRIVATE KEY|sk-(proj-)?[[:alnum:]_-]{32,}'
-```
+## Public extraction limits
 
-Inspect the staged paths and contents including notebook outputs in VS Code. The grep prints filenames only. Exit code 1 means no matches. Investigate every match or scan error privately. Remove any actual secret from staging and revoke it if exposed. Repeat the scan before every push and review any existing history. After review and approval, replace YOUR_ACCOUNT with your GitHub username and run
+Descriptions are limited to 800 characters. A session may start 10 extractions across all vehicle resets. Consecutive duplicate submissions are suppressed after normalization. A shared process allows 8 starts per rolling minute and 60 per rolling hour. Failed calls consume budget. Each start permits up to three HTTP attempts with a four-second connection timeout and 15-second read timeout. Manual entry remains available.
 
-```powershell
-git commit -m "Add AxleWorth training study and Streamlit showroom"
-git branch -M main
-git remote -v
-git remote add origin https://github.com/YOUR_ACCOUNT/AxleWorth.git
-git push -u origin main
-```
-
-Skip adding origin if it already points to the intended repository. Stop if it points elsewhere. Never force a push. Keep a private repository private unless public sharing has been explicitly authorized.
-
-## Streamlit Community Cloud after approval
-
-1. Sign in at [Community Cloud](https://share.streamlit.io/), connect the approved GitHub account and grant the required repository access.
-2. Choose Create app and select the GitHub deployment option. Choose YOUR_ACCOUNT/AxleWorth, branch main and main file app.py.
-3. In [Advanced settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) explicitly select Python **3.13**. Paste the private TOML values into Secrets if using Groq. Keep the example free of credentials. Check visibility with the owner before deployment.
-4. Deploy after approval. Inspect build logs for the Python version and installed pins. The root requirements.txt drives installation. No CSV or notebook execution is needed for inference.
-5. Test manual entry, a partial extraction, Roman Urdu follow-up, edit invalidation, SHAP, four sections and phone width. Verify the hosted result against the same local profile. Record the actual URL and date only after checking it.
-
-The Windows run and Linux x86-64 wheel resolution are separate checks. A dry run cannot verify Cloud resource limits, cold-start behavior or a live key. If loading fails, verify the selected Python version, matching library pins, Git binary handling and exact bundle hashes. Restore a trusted matching revision instead of disabling integrity checks.
+A new session resets the session counter. Process restarts and multiple replicas limit the shared cap’s effectiveness. Use a dedicated Groq project and key with provider-side limits for sustained public traffic. Disable the credential if usage is unexpected. Before each push scan the Git history, staged files, notebook outputs and screenshots. Keep private configuration, raw data, per-case files and ZIP archives outside Git.
